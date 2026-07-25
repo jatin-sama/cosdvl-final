@@ -7,10 +7,12 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
+import { Header } from "../components/Header";
+import { Footer } from "../components/Footer";
+import { Toaster } from "../components/ui/sonner";
 
 function NotFoundComponent() {
   return (
@@ -37,10 +39,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
-
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
@@ -50,6 +48,11 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
         <p className="mt-2 text-sm text-muted-foreground">
           Something went wrong on our end. You can try refreshing or head back home.
         </p>
+        {error?.message && (
+          <p className="mt-4 text-xs text-red-600 font-mono bg-red-50 p-3 rounded-lg border border-red-200 text-left overflow-x-auto max-h-32">
+            {error.message}
+          </p>
+        )}
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
@@ -84,11 +87,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "COSDVL Pharmaceuticals Pvt. Ltd. — evidence-based dermatology solutions trusted by dermatologists, doctors and hospitals worldwide.",
       },
       { name: "author", content: "COSDVL Pharmaceuticals Pvt. Ltd." },
-      { property: "og:title", content: "COSDVL Pharmaceuticals — Innovation for the Skin Enlightenment" },
+      {
+        property: "og:title",
+        content: "COSDVL Pharmaceuticals — Innovation for the Skin Enlightenment",
+      },
       {
         property: "og:description",
-        content:
-          "Innovative dermatology solutions backed by science, quality and trust.",
+        content: "Innovative dermatology solutions backed by science, quality and trust.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -132,8 +137,11 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <Header />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <Footer />
+      <Toaster />
     </QueryClientProvider>
   );
 }
