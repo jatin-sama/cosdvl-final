@@ -101,6 +101,7 @@ export const PRODUCTS: ProductItem[] = [
     category: "Moisturizers",
     description: "Triple-action facewash formulated with antioxidant Glutathione for clear, radiant skin.",
     tag: "Radiance Facewash",
+    image: "/Cosgluta 3G Facewash Gel.png",
   },
 
   // Steroids
@@ -136,6 +137,7 @@ export const PRODUCTS: ProductItem[] = [
     category: "Steroids",
     description: "High-efficacy topical corticosteroid cream for resistant dermatological conditions.",
     tag: "High Efficacy Relief",
+    image: "/Cpotent Cream.png",
   },
   {
     id: "hpotent-cream",
@@ -233,7 +235,6 @@ export const PRODUCTS: ProductItem[] = [
     category: "Anti Histamine",
     description: "Non-drowsy 2nd generation antihistamine tablet for rapid relief of allergic skin reactions (5mg).",
     tag: "Anti-Allergic Relief 5mg",
-    image: "/Dvhist-L Levocetirizine Tablets.jpeg",
   },
   {
     id: "dvhist-l-10mg",
@@ -242,6 +243,7 @@ export const PRODUCTS: ProductItem[] = [
     category: "Anti Histamine",
     description: "Higher strength antihistamine formulation for severe systemic allergic pruritus (10mg).",
     tag: "Anti-Allergic Relief 10mg",
+    image: "/Dvhist L 10 Levocetirizine Tablets.png",
   },
 
   // Antifungal
@@ -268,6 +270,7 @@ export const PRODUCTS: ProductItem[] = [
     category: "Antifungal",
     description: "Topical antifungal cream providing rapid symptomatic relief and fungal eradication.",
     tag: "Topical Antifungal",
+    image: "/Lufthanza Cream.png",
   },
   {
     id: "lufthanza-plus-cream",
