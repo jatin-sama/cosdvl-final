@@ -36,6 +36,7 @@ export const PRODUCTS: ProductItem[] = [
     category: "Sunscreen",
     description: "Ultra-light broad-spectrum photoprotection gel-cream engineered for sensitive and daily wear.",
     tag: "Broad Spectrum Protection",
+    image: "/Uv Touch Matte Sunscreen Gel.jpeg",
   },
 
   // Anti Acne
