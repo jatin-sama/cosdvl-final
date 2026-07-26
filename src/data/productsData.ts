@@ -193,6 +193,7 @@ export const PRODUCTS: ProductItem[] = [
     category: "Melasma",
     description: "Advanced depigmenting cream for reducing hyperpigmentation and melasma spots.",
     tag: "Targeted Depigmentation",
+    image: "/Melahyde Cream.jpeg",
   },
   {
     id: "cojicos-lite-cream",
@@ -201,6 +202,7 @@ export const PRODUCTS: ProductItem[] = [
     category: "Melasma",
     description: "Gentle skin-brightening cream formulated with Kojic acid and antioxidants.",
     tag: "Skin Brightening",
+    image: "/Cojicos Lite Cream.jpeg",
   },
   {
     id: "tab-oxistress-hc",
@@ -255,6 +257,7 @@ export const PRODUCTS: ProductItem[] = [
     category: "Antifungal",
     description: "Systemic broad-spectrum oral antifungal capsule formulation (100mg).",
     tag: "Systemic Antifungal 100mg",
+    image: "/Convenox 100mg Capsules.jpeg",
   },
   {
     id: "convenox-200mg",
@@ -263,6 +266,7 @@ export const PRODUCTS: ProductItem[] = [
     category: "Antifungal",
     description: "High-potency systemic antifungal capsule for persistent fungal skin infections (200mg).",
     tag: "Systemic Antifungal 200mg",
+    image: "/Convenox 200mg Capsules.jpeg",
   },
   {
     id: "lufthanza-cream",
