@@ -6,4 +6,4 @@ Allow: /
 Crawl-delay: 1
 
 # Sitemap Location
-Sitemap: https://cosdvl-final.vercel.app/sitemap.xml
+Sitemap: https://cosdvl.com/sitemap.xml

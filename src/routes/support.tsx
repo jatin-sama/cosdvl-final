@@ -38,8 +38,8 @@ export const Route = createFileRoute("/support")({
         property: "og:description",
         content: "Medical professional support, clinician sample inquiries, distributor help, and dermatology FAQs.",
       },
-      { property: "og:url", content: "https://cosdvl-final.vercel.app/support" },
-      { property: "og:image", content: "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png" },
+      { property: "og:url", content: "https://cosdvl.com/support" },
+      { property: "og:image", content: "https://cosdvl.com/COSDVL%20LOGO.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "COSDVL Support & Clinician Help Center" },
       {
@@ -47,7 +47,7 @@ export const Route = createFileRoute("/support")({
         content: "Access doctor sample requests, clinical information, product support, and distribution inquiries.",
       },
     ],
-    links: [{ rel: "canonical", href: "https://cosdvl-final.vercel.app/support" }],
+    links: [{ rel: "canonical", href: "https://cosdvl.com/support" }],
     scripts: [
       {
         type: "application/ld+json",

@@ -34,8 +34,8 @@ export const Route = createFileRoute("/careers")({
         property: "og:description",
         content: "Explore careers in pharmaceutical formulation, clinical trials, medical sales & dermatology innovation.",
       },
-      { property: "og:url", content: "https://cosdvl-final.vercel.app/careers" },
-      { property: "og:image", content: "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png" },
+      { property: "og:url", content: "https://cosdvl.com/careers" },
+      { property: "og:image", content: "https://cosdvl.com/COSDVL%20LOGO.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "COSDVL Pharmaceutical Careers" },
       {
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/careers")({
         content: "Join COSDVL Pharmaceuticals in advancing evidence-based dermatology.",
       },
     ],
-    links: [{ rel: "canonical", href: "https://cosdvl-final.vercel.app/careers" }],
+    links: [{ rel: "canonical", href: "https://cosdvl.com/careers" }],
   }),
 });
 

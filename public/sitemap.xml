@@ -6,7 +6,7 @@
   
   <!-- Homepage -->
   <url>
-    <loc>https://cosdvl-final.vercel.app/</loc>
+    <loc>https://cosdvl.com/</loc>
     <lastmod>2026-07-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.00</priority>
@@ -14,7 +14,7 @@
 
   <!-- Products Catalog -->
   <url>
-    <loc>https://cosdvl-final.vercel.app/products</loc>
+    <loc>https://cosdvl.com/products</loc>
     <lastmod>2026-07-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
@@ -22,7 +22,7 @@
 
   <!-- About COSDVL -->
   <url>
-    <loc>https://cosdvl-final.vercel.app/about</loc>
+    <loc>https://cosdvl.com/about</loc>
     <lastmod>2026-07-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
@@ -30,7 +30,7 @@
 
   <!-- Science & Innovation -->
   <url>
-    <loc>https://cosdvl-final.vercel.app/science</loc>
+    <loc>https://cosdvl.com/science</loc>
     <lastmod>2026-07-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -38,7 +38,7 @@
 
   <!-- Quality Assurance & Standards -->
   <url>
-    <loc>https://cosdvl-final.vercel.app/quality</loc>
+    <loc>https://cosdvl.com/quality</loc>
     <lastmod>2026-07-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -46,7 +46,7 @@
 
   <!-- Clinical Research -->
   <url>
-    <loc>https://cosdvl-final.vercel.app/research</loc>
+    <loc>https://cosdvl.com/research</loc>
     <lastmod>2026-07-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
@@ -54,7 +54,7 @@
 
   <!-- Contact Us & Headquarters -->
   <url>
-    <loc>https://cosdvl-final.vercel.app/contact</loc>
+    <loc>https://cosdvl.com/contact</loc>
     <lastmod>2026-07-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
@@ -62,7 +62,7 @@
 
   <!-- Medical & Clinician Support -->
   <url>
-    <loc>https://cosdvl-final.vercel.app/support</loc>
+    <loc>https://cosdvl.com/support</loc>
     <lastmod>2026-07-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -70,7 +70,7 @@
 
   <!-- B2B Partner & Distribution -->
   <url>
-    <loc>https://cosdvl-final.vercel.app/partner</loc>
+    <loc>https://cosdvl.com/partner</loc>
     <lastmod>2026-07-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -78,7 +78,7 @@
 
   <!-- Careers -->
   <url>
-    <loc>https://cosdvl-final.vercel.app/careers</loc>
+    <loc>https://cosdvl.com/careers</loc>
     <lastmod>2026-07-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>

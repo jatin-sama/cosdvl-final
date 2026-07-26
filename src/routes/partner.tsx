@@ -25,8 +25,8 @@ export const Route = createFileRoute("/partner")({
         property: "og:description",
         content: "Commercial distribution, medical clinic supply, pharmacy procurement & clinical partnerships.",
       },
-      { property: "og:url", content: "https://cosdvl-final.vercel.app/partner" },
-      { property: "og:image", content: "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png" },
+      { property: "og:url", content: "https://cosdvl.com/partner" },
+      { property: "og:image", content: "https://cosdvl.com/COSDVL%20LOGO.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Partner With COSDVL Pharmaceuticals" },
       {
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/partner")({
         content: "B2B commercial distribution and medical clinic procurement partnerships.",
       },
     ],
-    links: [{ rel: "canonical", href: "https://cosdvl-final.vercel.app/partner" }],
+    links: [{ rel: "canonical", href: "https://cosdvl.com/partner" }],
   }),
 });
 

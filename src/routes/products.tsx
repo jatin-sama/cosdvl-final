@@ -31,8 +31,8 @@ export const Route = createFileRoute("/products")({
         content:
           "Scientifically formulated pharmaceutical dermatology portfolio: Sunscreens, anti-acne, anti-fungal, hair care, moisturizers & pigmentation treatments.",
       },
-      { property: "og:url", content: "https://cosdvl-final.vercel.app/products" },
-      { property: "og:image", content: "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png" },
+      { property: "og:url", content: "https://cosdvl.com/products" },
+      { property: "og:image", content: "https://cosdvl.com/COSDVL%20LOGO.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "COSDVL Dermatology & Cosmetics Catalog" },
       {
@@ -40,7 +40,7 @@ export const Route = createFileRoute("/products")({
         content: "Explore evidence-based dermatology formulations and pharmaceutical active skincare catalog.",
       },
     ],
-    links: [{ rel: "canonical", href: "https://cosdvl-final.vercel.app/products" }],
+    links: [{ rel: "canonical", href: "https://cosdvl.com/products" }],
   }),
 });
 

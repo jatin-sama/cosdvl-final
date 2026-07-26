@@ -22,8 +22,8 @@ export const Route = createFileRoute("/science")({
         property: "og:description",
         content: "Science-backed approach to dermatology: research, bio-compatible active molecules & clinical excellence.",
       },
-      { property: "og:url", content: "https://cosdvl-final.vercel.app/science" },
-      { property: "og:image", content: "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png" },
+      { property: "og:url", content: "https://cosdvl.com/science" },
+      { property: "og:image", content: "https://cosdvl.com/COSDVL%20LOGO.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "COSDVL Science & Dermatological Innovation" },
       {
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/science")({
         content: "Research-driven active molecules and evidence-based clinical dermatology.",
       },
     ],
-    links: [{ rel: "canonical", href: "https://cosdvl-final.vercel.app/science" }],
+    links: [{ rel: "canonical", href: "https://cosdvl.com/science" }],
   }),
 });
 

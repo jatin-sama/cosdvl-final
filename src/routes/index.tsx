@@ -36,16 +36,16 @@ export const Route = createFileRoute("/")({
         property: "og:description",
         content: "Evidence-based dermatology, SPF 50+ sunscreen gels, glutathione face washes & clinical treatments trusted by dermatologists.",
       },
-      { property: "og:url", content: "https://cosdvl-final.vercel.app/" },
-      { property: "og:image", content: "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png" },
+      { property: "og:url", content: "https://cosdvl.com/" },
+      { property: "og:image", content: "https://cosdvl.com/COSDVL%20LOGO.png" },
       { name: "twitter:title", content: "COSDVL Pharmaceuticals — Dermatology & Skincare Innovation" },
       {
         name: "twitter:description",
         content: "Evidence-based dermatology formulations and clinical skincare solutions trusted by healthcare professionals.",
       },
-      { name: "twitter:image", content: "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png" },
+      { name: "twitter:image", content: "https://cosdvl.com/COSDVL%20LOGO.png" },
     ],
-    links: [{ rel: "canonical", href: "https://cosdvl-final.vercel.app/" }],
+    links: [{ rel: "canonical", href: "https://cosdvl.com/" }],
   }),
 });
 

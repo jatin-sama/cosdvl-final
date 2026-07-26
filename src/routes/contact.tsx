@@ -26,8 +26,8 @@ export const Route = createFileRoute("/contact")({
         content:
           "Connect with COSDVL Pharmaceuticals Pvt. Ltd. Headquarters in Navi Mumbai, Thane for product distribution, healthcare professional inquiries, and clinical collaborations.",
       },
-      { property: "og:url", content: "https://cosdvl-final.vercel.app/contact" },
-      { property: "og:image", content: "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png" },
+      { property: "og:url", content: "https://cosdvl.com/contact" },
+      { property: "og:image", content: "https://cosdvl.com/COSDVL%20LOGO.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Contact COSDVL Pharmaceuticals Headquarters" },
       {
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/contact")({
         content: "Headquarters & direct contact for COSDVL Pharmaceuticals Pvt. Ltd. in Navi Mumbai, Thane, India.",
       },
     ],
-    links: [{ rel: "canonical", href: "https://cosdvl-final.vercel.app/contact" }],
+    links: [{ rel: "canonical", href: "https://cosdvl.com/contact" }],
   }),
 });
 

@@ -26,8 +26,8 @@ export const Route = createFileRoute("/about")({
         content:
           "COSDVL Pharmaceuticals Pvt. Ltd. develops innovative dermatology solutions engineered by researchers, formulated by chemists, and trusted by clinicians.",
       },
-      { property: "og:url", content: "https://cosdvl-final.vercel.app/about" },
-      { property: "og:image", content: "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png" },
+      { property: "og:url", content: "https://cosdvl.com/about" },
+      { property: "og:image", content: "https://cosdvl.com/COSDVL%20LOGO.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "About COSDVL Pharmaceuticals" },
       {
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/about")({
         content: "Developing evidence-based dermatology solutions backed by science, quality and clinical trust.",
       },
     ],
-    links: [{ rel: "canonical", href: "https://cosdvl-final.vercel.app/about" }],
+    links: [{ rel: "canonical", href: "https://cosdvl.com/about" }],
   }),
 });
 

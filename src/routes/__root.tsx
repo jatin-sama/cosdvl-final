@@ -109,8 +109,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "Innovative dermatology solutions backed by science, quality and trust. Trusted by doctors and clinics worldwide.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://cosdvl-final.vercel.app/" },
-      { property: "og:image", content: "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png" },
+      { property: "og:url", content: "https://cosdvl.com/" },
+      { property: "og:image", content: "https://cosdvl.com/COSDVL%20LOGO.png" },
       { property: "og:image:alt", content: "COSDVL Pharmaceuticals Pvt. Ltd. Brand Logo" },
       { property: "og:locale", content: "en_US" },
 
@@ -121,7 +121,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         name: "twitter:description",
         content: "Evidence-based dermatological solutions & high-efficacy formulations trusted by healthcare professionals.",
       },
-      { name: "twitter:image", content: "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png" },
+      { name: "twitter:image", content: "https://cosdvl.com/COSDVL%20LOGO.png" },
     ],
     links: [
       {
@@ -129,7 +129,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/COSDVL%20LOGO.png", type: "image/png" },
-      { rel: "canonical", href: "https://cosdvl-final.vercel.app/" },
+      { rel: "canonical", href: "https://cosdvl.com/" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -150,12 +150,12 @@ function RootShell({ children }: { children: ReactNode }) {
     "@graph": [
       {
         "@type": "MedicalBusiness",
-        "@id": "https://cosdvl-final.vercel.app/#organization",
+        "@id": "https://cosdvl.com/#organization",
         "name": "COSDVL Pharmaceuticals Pvt. Ltd.",
         "alternateName": "COSDVL Dermatology",
-        "url": "https://cosdvl-final.vercel.app/",
-        "logo": "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png",
-        "image": "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png",
+        "url": "https://cosdvl.com/",
+        "logo": "https://cosdvl.com/COSDVL%20LOGO.png",
+        "image": "https://cosdvl.com/COSDVL%20LOGO.png",
         "description": "COSDVL Pharmaceuticals develops evidence-based dermatology, cosmetic and pharmaceutical solutions trusted by healthcare professionals worldwide.",
         "address": {
           "@type": "PostalAddress",
@@ -179,16 +179,16 @@ function RootShell({ children }: { children: ReactNode }) {
       },
       {
         "@type": "WebSite",
-        "@id": "https://cosdvl-final.vercel.app/#website",
-        "url": "https://cosdvl-final.vercel.app/",
+        "@id": "https://cosdvl.com/#website",
+        "url": "https://cosdvl.com/",
         "name": "COSDVL Pharmaceuticals",
         "description": "Innovation for the Skin Enlightenment — Evidence-Based Dermatology Solutions",
         "publisher": {
-          "@id": "https://cosdvl-final.vercel.app/#organization"
+          "@id": "https://cosdvl.com/#organization"
         },
         "potentialAction": {
           "@type": "SearchAction",
-          "target": "https://cosdvl-final.vercel.app/products?search={search_term_string}",
+          "target": "https://cosdvl.com/products?search={search_term_string}",
           "query-input": "required name=search_term_string"
         }
       }
