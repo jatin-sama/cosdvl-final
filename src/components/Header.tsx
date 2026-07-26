@@ -15,7 +15,6 @@ const MAIN_NAV = [
   { label: "About us", href: "/about" },
   { label: "Products", href: "/products" },
   { label: "Innovation", href: "/science" },
-  { label: "Our brands", href: "/products" },
   { label: "Quality", href: "/quality" },
   { label: "Contact", href: "/contact" },
 ];

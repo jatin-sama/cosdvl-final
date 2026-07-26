@@ -92,8 +92,13 @@ export function Footer() {
                 <span>cosdvlpharmaceutical@gmail.com</span>
               </a>
               <div className="flex items-start justify-center sm:justify-start gap-3 text-white/70 text-sm">
-                <MapPin className="h-4 w-4 mt-0.5 flex-shrink-0" />
-                <span>COSDVL PHARMACEUTICALS PVT LTD, Mumbai, Maharashtra, India</span>
+                <MapPin className="h-4 w-4 mt-1 flex-shrink-0" />
+                <div className="text-left text-xs leading-relaxed text-white/80">
+                  <p className="font-semibold text-white">Cosdvl Pharmaceutical Pvt. Ltd.</p>
+                  <p>301, Third Floor, Trupti Enclave,</p>
+                  <p>H. No. 0118/50-70, Ghansoli, Rabale, Thane, (Navi Mumbai)</p>
+                  <p>Mumbai – 400701</p>
+                </div>
               </div>
             </div>
           </div>

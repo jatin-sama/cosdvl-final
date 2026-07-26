@@ -186,11 +186,13 @@ function ContactPage() {
                       <MapPin className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-xs uppercase tracking-wider font-semibold text-slate-500 mb-1">Headquarters</p>
-                      <p className="text-[#0F172A] font-medium leading-relaxed">
-                        COSDVL PHARMACEUTICALS PVT LTD
+                      <p className="text-[#0F172A] font-medium leading-relaxed text-sm">
+                        <strong className="text-base text-[#0F172A] block mb-1">Cosdvl Pharmaceutical Pvt. Ltd.</strong>
+                        301, Third Floor, Trupti Enclave,
                         <br />
-                        Mumbai, Maharashtra, India
+                        H. No. 0118/50-70, Ghansoli, Rabale, Thane, (Navi Mumbai)
+                        <br />
+                        Mumbai – 400701
                       </p>
                     </div>
                   </div>
