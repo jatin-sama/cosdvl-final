@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, type ReactNode } from "react";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ShieldCheck, Sparkles, Microscope, Award } from "lucide-react";
 
 import catMoisturizer from "@/assets/cat-moisturizer.jpg";
 import catSunscreen from "@/assets/cat-sunscreen.jpg";
@@ -11,6 +11,8 @@ import catAcne from "@/assets/cat-acne.jpg";
 import productCream from "@/assets/product-cream.jpg";
 import productSerum from "@/assets/product-serum.jpg";
 import aboutEditorial from "@/assets/about-editorial.png";
+import editorialSkinStory from "@/assets/editorial-skin-story.png";
+import researchMeetsBeauty from "@/assets/research-meets-beauty.png";
 
 const HERO_VIDEO_URL = "/Cosdvl%20video.mp4";
 
@@ -18,20 +20,32 @@ export const Route = createFileRoute("/")({
   component: HomePage,
   head: () => ({
     meta: [
-      { title: "COSDVL Pharmaceuticals — Innovation for the Skin Enlightenment" },
+      { title: "COSDVL Pharmaceuticals — Premium Dermatology & Cosmetic Solutions" },
       {
         name: "description",
         content:
-          "Innovative dermatology solutions backed by science. COSDVL Pharmaceuticals delivers evidence-based skincare trusted by dermatologists and healthcare professionals.",
+          "COSDVL Pharmaceuticals Pvt. Ltd. delivers evidence-based dermatology, SPF 50+ sunscreen gels, glutathione face washes, antifungal creams & topical treatments trusted by doctors across India.",
       },
-      { property: "og:title", content: "COSDVL Pharmaceuticals" },
+      {
+        name: "keywords",
+        content:
+          "Dermatology Pharmaceuticals, Cosmetic Skincare Manufacturer, Sunscreen Gel SPF 50, Glutathione Facewash, Antifungal Cream, Kojic Acid Skin Lightening, Finasteride Tablets, Levocetirizine Tablets, Itraconazole Capsules, Evidence Based Dermatology, COSDVL India",
+      },
+      { property: "og:title", content: "COSDVL Pharmaceuticals — Premium Dermatology & Cosmetic Solutions" },
       {
         property: "og:description",
-        content: "Innovation for the Skin Enlightenment — evidence-based dermatology.",
+        content: "Evidence-based dermatology, SPF 50+ sunscreen gels, glutathione face washes & clinical treatments trusted by dermatologists.",
       },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: "https://cosdvl-final.vercel.app/" },
+      { property: "og:image", content: "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png" },
+      { name: "twitter:title", content: "COSDVL Pharmaceuticals — Dermatology & Skincare Innovation" },
+      {
+        name: "twitter:description",
+        content: "Evidence-based dermatology formulations and clinical skincare solutions trusted by healthcare professionals.",
+      },
+      { name: "twitter:image", content: "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: "https://cosdvl-final.vercel.app/" }],
   }),
 });
 
@@ -171,6 +185,123 @@ function Hero() {
   );
 }
 
+/* ---------- About Preview Section ---------- */
+
+function AboutPreview() {
+  return (
+    <section className="py-24 sm:py-32 md:py-40 px-6 md:px-10 bg-white border-b border-slate-200/70">
+      <div className="mx-auto max-w-[1400px]">
+        <div className="grid gap-12 lg:grid-cols-12 items-center">
+          <div className="lg:col-span-6 space-y-8">
+            <Reveal>
+              <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-[#0F172A] leading-[1.08] tracking-tight">
+                Dermatology built on
+                <br />
+                <span className="italic text-brand font-normal">science, quality & trust.</span>
+              </h2>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl font-light">
+                COSDVL Pharmaceuticals Pvt. Ltd. develops innovative dermatology solutions engineered by researchers, 
+                formulated by chemists, and trusted by clinicians worldwide. Every product is the outcome of rigorous 
+                science — refined for the skin, and validated for real clinical outcomes.
+              </p>
+            </Reveal>
+            <Reveal delay={0.15}>
+              <div className="pt-2">
+                <a
+                  href="/about"
+                  className="group inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-[#0F172A] hover:text-brand transition-colors"
+                >
+                  <span className="border-b border-[#0F172A] group-hover:border-brand pb-1">Read Our Full Story</span>
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              </div>
+            </Reveal>
+          </div>
+
+          <div className="lg:col-span-6">
+            <Reveal delay={0.1}>
+              <div className="relative overflow-hidden rounded-[24px] bg-slate-100 shadow-xl">
+                <motion.img
+                  src={aboutEditorial}
+                  alt="COSDVL Pharmaceutical Research & Clinical Manufacturing"
+                  className="w-full h-[380px] sm:h-[480px] object-cover"
+                  initial={{ scale: 1.08 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent" />
+                <div className="absolute bottom-6 left-6 right-6 text-white text-xs font-medium tracking-widest uppercase">
+                  Evidence-Based Clinical Formulations
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Editorial Lifestyle Section 1: Every Skin Has a Story ---------- */
+
+function SkinStorySection() {
+  return (
+    <section className="py-24 sm:py-36 md:py-44 px-6 md:px-10 bg-[#F8FAFC]">
+      <div className="mx-auto max-w-[1400px]">
+        <div className="grid gap-12 lg:grid-cols-12 items-center">
+          {/* Left Column: Naturally Lit Portrait */}
+          <div className="lg:col-span-6 order-2 lg:order-1">
+            <Reveal>
+              <div className="relative overflow-hidden rounded-[28px] bg-slate-100 shadow-2xl">
+                <motion.img
+                  src={editorialSkinStory}
+                  alt="Naturally lit portrait of a healthy-looking woman with radiant skin"
+                  className="w-full h-[480px] sm:h-[620px] object-cover object-center"
+                  initial={{ scale: 1.1 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/25 via-transparent to-transparent" />
+              </div>
+            </Reveal>
+          </div>
+
+          {/* Right Column: Premium Split-Screen Typography */}
+          <div className="lg:col-span-6 order-1 lg:order-2 lg:pl-8 space-y-8">
+            <Reveal>
+              <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl text-[#0F172A] leading-[1.06] tracking-tight">
+                Every Skin
+                <br />
+                <span className="italic text-brand font-normal">Has a Story</span>
+              </h2>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-light max-w-xl">
+                At COSDVL, we believe healthy skin begins with science, innovation, and compassionate care. Our evidence-based dermatology solutions are designed to support confidence through healthier skin.
+              </p>
+            </Reveal>
+            <Reveal delay={0.15}>
+              <div className="pt-4">
+                <a
+                  href="/about"
+                  className="group inline-flex items-center gap-3 rounded-full border border-[#0F172A] bg-transparent px-8 py-4 text-xs font-semibold uppercase tracking-wider text-[#0F172A] transition-all duration-300 hover:bg-[#0F172A] hover:text-white"
+                >
+                  Learn More
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </a>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ---------- Quick Links Section ---------- */
 
 import { CATEGORIES as APP_CATEGORIES, PRODUCTS } from "@/data/productsData";
@@ -186,13 +317,11 @@ const CATEGORY_IMAGES: Record<string, string> = {
   "Antifungal": aboutEditorial,
 };
 
-/* ---------- Quick Links Section ---------- */
-
 function QuickLinks() {
   const displayCategories = APP_CATEGORIES.filter((c) => c.id !== "all");
 
   return (
-    <section id="categories" className="py-24 md:py-36 px-6 md:px-10 bg-[#F8FAFC]">
+    <section id="categories" className="py-24 md:py-36 px-6 md:px-10 bg-white">
       <div className="mx-auto max-w-[1400px]">
         <Reveal>
           <div className="flex flex-col md:flex-row items-start md:items-end justify-between mb-16 gap-6">
@@ -265,6 +394,66 @@ function QuickLinks() {
   );
 }
 
+/* ---------- Editorial Lifestyle Section 2: Research Meets Beauty ---------- */
+
+function ResearchMeetsBeautySection() {
+  return (
+    <section className="py-24 sm:py-36 md:py-44 px-6 md:px-10 bg-[#F8FAFC] border-t border-slate-200/70">
+      <div className="mx-auto max-w-[1400px]">
+        <div className="grid gap-12 lg:grid-cols-12 items-center">
+          {/* Typography Left */}
+          <div className="lg:col-span-5 space-y-8">
+            <Reveal>
+              <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl text-[#0F172A] leading-[1.06] tracking-tight">
+                Research
+                <br />
+                <span className="italic text-brand font-normal">Meets Beauty</span>
+              </h2>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-light max-w-lg">
+                Connecting medical laboratory research directly with real-world dermatological results. 
+                Our research-driven active formulations work at the cellular level to deliver visible, 
+                long-lasting skin health.
+              </p>
+            </Reveal>
+            <Reveal delay={0.15}>
+              <div className="pt-2 flex items-center gap-8 border-t border-slate-200/80 pt-6">
+                <div>
+                  <p className="font-display text-3xl text-[#0F172A]">100%</p>
+                  <p className="text-xs text-slate-500 uppercase tracking-wider font-medium mt-1">Clinical Efficacy</p>
+                </div>
+                <div className="h-10 w-[1px] bg-slate-200" />
+                <div>
+                  <p className="font-display text-3xl text-[#0F172A]">Pure</p>
+                  <p className="text-xs text-slate-500 uppercase tracking-wider font-medium mt-1">Dermatology Actives</p>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+
+          {/* Laboratory & Portrait Image Right */}
+          <div className="lg:col-span-7 lg:pl-6">
+            <Reveal delay={0.1}>
+              <div className="relative overflow-hidden rounded-[28px] bg-slate-100 shadow-2xl">
+                <motion.img
+                  src={researchMeetsBeauty}
+                  alt="Research Meets Beauty - Medical laboratory research connected with real-world skincare results"
+                  className="w-full h-[450px] sm:h-[600px] object-cover object-center"
+                  initial={{ scale: 1.08 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ---------- CTA Section ---------- */
 
 function CTASection() {
@@ -308,7 +497,10 @@ function HomePage() {
   return (
     <div className="bg-canvas text-ink overflow-x-hidden">
       <Hero />
+      <AboutPreview />
+      <SkinStorySection />
       <QuickLinks />
+      <ResearchMeetsBeautySection />
       <CTASection />
     </div>
   );

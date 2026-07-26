@@ -20,16 +20,32 @@ export const Route = createFileRoute("/research")({
   component: ResearchPage,
   head: () => ({
     meta: [
-      { title: "Research & Innovation — COSDVL Skincare Science" },
+      { title: "Clinical Research & Scientific Publications — COSDVL Dermatology" },
       {
         name: "description",
         content:
-          "Explore the scientific philosophy, innovation process, and clinical development protocols guiding COSDVL's advanced skincare research.",
+          "COSDVL clinical research protocols, double-blind trials, active cosmetic molecule discovery, barrier repair studies, and peer-reviewed dermatological research.",
       },
-      { property: "og:title", content: "COSDVL Research & Innovation" },
-      { property: "og:url", content: "/research" },
+      {
+        name: "keywords",
+        content:
+          "COSDVL Clinical Research, Dermatology Trials India, Barrier Repair Study, Active Skincare Molecules R&D, Double Blind Dermatology Studies",
+      },
+      { property: "og:title", content: "Clinical Research & Scientific Publications — COSDVL" },
+      {
+        property: "og:description",
+        content: "Explore scientific research protocols, clinical trials, and active formulation science guiding COSDVL.",
+      },
+      { property: "og:url", content: "https://cosdvl-final.vercel.app/research" },
+      { property: "og:image", content: "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "COSDVL Dermatology Research & Publications" },
+      {
+        name: "twitter:description",
+        content: "Scientific innovation, clinical trial protocols, and bio-compatible active formulation research.",
+      },
     ],
-    links: [{ rel: "canonical", href: "/research" }],
+    links: [{ rel: "canonical", href: "https://cosdvl-final.vercel.app/research" }],
   }),
 });
 

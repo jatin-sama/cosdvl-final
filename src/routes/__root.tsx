@@ -84,26 +84,52 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "COSDVL Pharmaceuticals Pvt. Ltd. — evidence-based dermatology solutions trusted by dermatologists, doctors and hospitals worldwide.",
+          "COSDVL Pharmaceuticals Pvt. Ltd. — Leading dermatology solutions, broad-spectrum sunscreens, glutathione face washes, antifungal creams, and topical treatments trusted by clinicians worldwide.",
+      },
+      {
+        name: "keywords",
+        content:
+          "COSDVL Pharmaceuticals, Dermatology Products, Evidence-Based Skincare, Sunscreen Gel SPF 50+, Glutathione Face Wash, Antifungal Cream, Topical Corticosteroids, Kojic Acid Cream, Finasteride Tablets, Levocetirizine Tablets, Itraconazole Capsules, Cosmetics Manufacturer Mumbai India, Skin Enlightenment",
       },
       { name: "author", content: "COSDVL Pharmaceuticals Pvt. Ltd." },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      { name: "googlebot", content: "index, follow, max-snippet:-1, max-image-preview:large" },
+      { name: "geo.region", content: "IN-MH" },
+      { name: "geo.placename", content: "Navi Mumbai, Thane, Maharashtra, India" },
+      { name: "theme-color", content: "#0F172A" },
+
+      // OpenGraph / Facebook
+      { property: "og:site_name", content: "COSDVL Pharmaceuticals" },
       {
         property: "og:title",
         content: "COSDVL Pharmaceuticals — Innovation for the Skin Enlightenment",
       },
       {
         property: "og:description",
-        content: "Innovative dermatology solutions backed by science, quality and trust.",
+        content: "Innovative dermatology solutions backed by science, quality and trust. Trusted by doctors and clinics worldwide.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://cosdvl-final.vercel.app/" },
+      { property: "og:image", content: "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png" },
+      { property: "og:image:alt", content: "COSDVL Pharmaceuticals Pvt. Ltd. Brand Logo" },
+      { property: "og:locale", content: "en_US" },
+
+      // Twitter Cards
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "COSDVL Pharmaceuticals — Innovation for the Skin Enlightenment" },
+      {
+        name: "twitter:description",
+        content: "Evidence-based dermatological solutions & high-efficacy formulations trusted by healthcare professionals.",
+      },
+      { name: "twitter:image", content: "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/COSDVL%20LOGO.png", type: "image/png" },
+      { rel: "canonical", href: "https://cosdvl-final.vercel.app/" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -119,10 +145,64 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const globalSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MedicalBusiness",
+        "@id": "https://cosdvl-final.vercel.app/#organization",
+        "name": "COSDVL Pharmaceuticals Pvt. Ltd.",
+        "alternateName": "COSDVL Dermatology",
+        "url": "https://cosdvl-final.vercel.app/",
+        "logo": "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png",
+        "image": "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png",
+        "description": "COSDVL Pharmaceuticals develops evidence-based dermatology, cosmetic and pharmaceutical solutions trusted by healthcare professionals worldwide.",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "301, Third Floor, Trupti Enclave, H. No. 0118/50-70, Ghansoli, Rabale, Thane",
+          "addressLocality": "Navi Mumbai",
+          "addressRegion": "Maharashtra",
+          "postalCode": "400701",
+          "addressCountry": "IN"
+        },
+        "telephone": "+91-9172103303",
+        "email": "cosdvlpharmaceutical@gmail.com",
+        "priceRange": "$$",
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "09:00",
+            "closes": "18:00"
+          }
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cosdvl-final.vercel.app/#website",
+        "url": "https://cosdvl-final.vercel.app/",
+        "name": "COSDVL Pharmaceuticals",
+        "description": "Innovation for the Skin Enlightenment — Evidence-Based Dermatology Solutions",
+        "publisher": {
+          "@id": "https://cosdvl-final.vercel.app/#organization"
+        },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://cosdvl-final.vercel.app/products?search={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    ]
+  };
+
   return (
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(globalSchema) }}
+        />
       </head>
       <body>
         {children}

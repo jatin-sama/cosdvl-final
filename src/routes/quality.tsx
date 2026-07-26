@@ -6,16 +6,32 @@ export const Route = createFileRoute("/quality")({
   component: QualityPage,
   head: () => ({
     meta: [
-      { title: "Quality Assurance — COSDVL Manufacturing Standards" },
+      { title: "Pharmaceutical Quality Assurance & GMP Standards — COSDVL" },
       {
         name: "description",
         content:
-          "COSDVL quality assurance process: from research to manufacturing to distribution, we maintain pharmaceutical-grade standards.",
+          "COSDVL pharmaceutical quality assurance: WHO-GMP standards, batch testing, ingredient purity logs, and clinical safety compliance.",
       },
-      { property: "og:title", content: "Quality Assurance" },
-      { property: "og:url", content: "/quality" },
+      {
+        name: "keywords",
+        content:
+          "COSDVL Quality Assurance, GMP Manufacturing Dermatology, ISO Certified Skincare India, Pharmaceutical Grade Quality, Dermatological Safety Compliance",
+      },
+      { property: "og:title", content: "Pharmaceutical Quality Assurance & Standards — COSDVL" },
+      {
+        property: "og:description",
+        content: "Pharmaceutical-grade manufacturing standards, batch testing & clinical safety compliance.",
+      },
+      { property: "og:url", content: "https://cosdvl-final.vercel.app/quality" },
+      { property: "og:image", content: "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "COSDVL Quality Assurance & Manufacturing Standards" },
+      {
+        name: "twitter:description",
+        content: "Maintaining strict pharmaceutical-grade manufacturing and clinical safety standards.",
+      },
     ],
-    links: [{ rel: "canonical", href: "/quality" }],
+    links: [{ rel: "canonical", href: "https://cosdvl-final.vercel.app/quality" }],
   }),
 });
 

@@ -9,16 +9,32 @@ export const Route = createFileRoute("/partner")({
   component: PartnerPage,
   head: () => ({
     meta: [
-      { title: "Partner With Us — COSDVL Pharmaceuticals" },
+      { title: "B2B Partnership & Medical Distribution — COSDVL Pharmaceuticals" },
       {
         name: "description",
         content:
-          "Partner with COSDVL Pharmaceuticals. Commercial distribution, medical clinic partnerships, pharmacy supply, and R&D collaboration.",
+          "Become an authorized distributor or clinical partner with COSDVL Pharmaceuticals Pvt. Ltd. B2B pharmaceutical supply, hospital procurement, and medical liaison opportunities.",
       },
-      { property: "og:title", content: "Partner With COSDVL Pharmaceuticals" },
-      { property: "og:url", content: "/partner" },
+      {
+        name: "keywords",
+        content:
+          "COSDVL B2B Partner, Medical Distribution Dermatology, Pharmaceutical Franchise Supply India, Hospital Skincare Supplier, Dermatology Distributor Opportunity",
+      },
+      { property: "og:title", content: "B2B Partnership & Medical Distribution — COSDVL Pharmaceuticals" },
+      {
+        property: "og:description",
+        content: "Commercial distribution, medical clinic supply, pharmacy procurement & clinical partnerships.",
+      },
+      { property: "og:url", content: "https://cosdvl-final.vercel.app/partner" },
+      { property: "og:image", content: "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Partner With COSDVL Pharmaceuticals" },
+      {
+        name: "twitter:description",
+        content: "B2B commercial distribution and medical clinic procurement partnerships.",
+      },
     ],
-    links: [{ rel: "canonical", href: "/partner" }],
+    links: [{ rel: "canonical", href: "https://cosdvl-final.vercel.app/partner" }],
   }),
 });
 

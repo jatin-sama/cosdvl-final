@@ -9,16 +9,33 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
   head: () => ({
     meta: [
-      { title: "About COSDVL — Dermatology Built on Science" },
+      { title: "About COSDVL Pharmaceuticals — Science, Quality & Trust in Dermatology" },
       {
         name: "description",
         content:
-          "COSDVL Pharmaceuticals: Innovation for the Skin Enlightenment. Dermatology solutions backed by science, quality and trust.",
+          "Learn about COSDVL Pharmaceuticals Pvt. Ltd., headquartered in Navi Mumbai, Thane. Formulating evidence-based dermatology & cosmetic solutions trusted by healthcare professionals.",
       },
-      { property: "og:title", content: "About COSDVL Pharmaceuticals" },
-      { property: "og:url", content: "/about" },
+      {
+        name: "keywords",
+        content:
+          "About COSDVL, COSDVL Pharmaceuticals Pvt Ltd, Dermatology Company India, Cosmetic Formulations Manufacturer, Pharmaceutical R&D Dermatology, Navi Mumbai Thane Pharma Company",
+      },
+      { property: "og:title", content: "About COSDVL Pharmaceuticals — Science, Quality & Trust" },
+      {
+        property: "og:description",
+        content:
+          "COSDVL Pharmaceuticals Pvt. Ltd. develops innovative dermatology solutions engineered by researchers, formulated by chemists, and trusted by clinicians.",
+      },
+      { property: "og:url", content: "https://cosdvl-final.vercel.app/about" },
+      { property: "og:image", content: "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "About COSDVL Pharmaceuticals" },
+      {
+        name: "twitter:description",
+        content: "Developing evidence-based dermatology solutions backed by science, quality and clinical trust.",
+      },
     ],
-    links: [{ rel: "canonical", href: "/about" }],
+    links: [{ rel: "canonical", href: "https://cosdvl-final.vercel.app/about" }],
   }),
 });
 

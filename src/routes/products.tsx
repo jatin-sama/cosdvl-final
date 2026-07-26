@@ -14,16 +14,33 @@ export const Route = createFileRoute("/products")({
   component: ProductsPage,
   head: () => ({
     meta: [
-      { title: "Our Product Portfolio — COSDVL Pharmaceuticals" },
+      { title: "Dermatology & Cosmetics Portfolio — COSDVL Pharmaceuticals" },
       {
         name: "description",
         content:
-          "Explore our scientifically formulated dermatology and pharmaceutical products developed with quality, safety and efficacy in mind.",
+          "Browse COSDVL's complete pharmaceutical dermatology catalog: SPF 50+ sunscreen gels, 3G glutathione facewashes, clobetasol creams, luliconazole antifungal gels, kojic acid depigmenting creams & finasteride hair solutions.",
       },
-      { property: "og:title", content: "COSDVL Product Portfolio" },
-      { property: "og:url", content: "/products" },
+      {
+        name: "keywords",
+        content:
+          "Dermatology Products India, Sunscreen Gel SPF 50, Glutathione Facewash, Clobetasol Cream, Luliconazole Cream, Levocetirizine Tablets, Finasteride Tablets, Itraconazole 100mg 200mg Capsules, Ketoconazole Soap Shampoo, Kojic Acid Cream, Hydroquinone Cream, COSDVL Portfolio",
+      },
+      { property: "og:title", content: "Dermatology & Cosmetics Portfolio — COSDVL Pharmaceuticals" },
+      {
+        property: "og:description",
+        content:
+          "Scientifically formulated pharmaceutical dermatology portfolio: Sunscreens, anti-acne, anti-fungal, hair care, moisturizers & pigmentation treatments.",
+      },
+      { property: "og:url", content: "https://cosdvl-final.vercel.app/products" },
+      { property: "og:image", content: "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "COSDVL Dermatology & Cosmetics Catalog" },
+      {
+        name: "twitter:description",
+        content: "Explore evidence-based dermatology formulations and pharmaceutical active skincare catalog.",
+      },
     ],
-    links: [{ rel: "canonical", href: "/products" }],
+    links: [{ rel: "canonical", href: "https://cosdvl-final.vercel.app/products" }],
   }),
 });
 

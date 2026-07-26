@@ -9,16 +9,33 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
   head: () => ({
     meta: [
-      { title: "Contact Us — COSDVL Pharmaceuticals" },
+      { title: "Contact COSDVL Pharmaceuticals — Headquarters & Inquiries" },
       {
         name: "description",
         content:
-          "Get in touch with COSDVL Pharmaceuticals. Product inquiries, medical liaisons, distribution, and partner inquiries.",
+          "Contact COSDVL Pharmaceuticals Pvt. Ltd. at 301 Trupti Enclave, Ghansoli, Rabale, Thane, Navi Mumbai – 400701. Email: cosdvlpharmaceutical@gmail.com. Product inquiries, medical liaisons & distributor partnerships.",
       },
-      { property: "og:title", content: "Contact COSDVL Pharmaceuticals" },
-      { property: "og:url", content: "/contact" },
+      {
+        name: "keywords",
+        content:
+          "COSDVL Address, COSDVL Contact, COSDVL Ghansoli Rabale Thane, Dermatology Company Contact Mumbai, Cosmetic Manufacturer Office Navi Mumbai, COSDVL Email Phone",
+      },
+      { property: "og:title", content: "Contact COSDVL Pharmaceuticals — Headquarters & Inquiries" },
+      {
+        property: "og:description",
+        content:
+          "Connect with COSDVL Pharmaceuticals Pvt. Ltd. Headquarters in Navi Mumbai, Thane for product distribution, healthcare professional inquiries, and clinical collaborations.",
+      },
+      { property: "og:url", content: "https://cosdvl-final.vercel.app/contact" },
+      { property: "og:image", content: "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Contact COSDVL Pharmaceuticals Headquarters" },
+      {
+        name: "twitter:description",
+        content: "Headquarters & direct contact for COSDVL Pharmaceuticals Pvt. Ltd. in Navi Mumbai, Thane, India.",
+      },
     ],
-    links: [{ rel: "canonical", href: "/contact" }],
+    links: [{ rel: "canonical", href: "https://cosdvl-final.vercel.app/contact" }],
   }),
 });
 

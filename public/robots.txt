@@ -1,0 +1,9 @@
+# COSDVL Pharmaceuticals Search Engine Robots Directives
+User-agent: *
+Allow: /
+
+# Crawl-delay for optimal indexing
+Crawl-delay: 1
+
+# Sitemap Location
+Sitemap: https://cosdvl-final.vercel.app/sitemap.xml

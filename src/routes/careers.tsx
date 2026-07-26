@@ -18,16 +18,32 @@ export const Route = createFileRoute("/careers")({
   component: CareersPage,
   head: () => ({
     meta: [
-      { title: "Careers — COSDVL Pharmaceuticals" },
+      { title: "Pharmaceutical & Dermatology Careers — COSDVL" },
       {
         name: "description",
         content:
-          "Build your career at COSDVL Pharmaceuticals. Explore functional areas and submit your resume directly to our corporate talent acquisition team.",
+          "Build your career at COSDVL Pharmaceuticals Pvt. Ltd. Explore pharmaceutical R&D, clinical trial management, medical representation, and regulatory affairs jobs in Mumbai.",
       },
-      { property: "og:title", content: "Careers at COSDVL Pharmaceuticals" },
-      { property: "og:url", content: "/careers" },
+      {
+        name: "keywords",
+        content:
+          "COSDVL Careers, Pharma Jobs Mumbai, Dermatology Scientist Jobs, Medical Representative Opportunities Thane, Cosmetic Formulation Jobs India",
+      },
+      { property: "og:title", content: "Pharmaceutical & Dermatology Careers — COSDVL" },
+      {
+        property: "og:description",
+        content: "Explore careers in pharmaceutical formulation, clinical trials, medical sales & dermatology innovation.",
+      },
+      { property: "og:url", content: "https://cosdvl-final.vercel.app/careers" },
+      { property: "og:image", content: "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "COSDVL Pharmaceutical Careers" },
+      {
+        name: "twitter:description",
+        content: "Join COSDVL Pharmaceuticals in advancing evidence-based dermatology.",
+      },
     ],
-    links: [{ rel: "canonical", href: "/careers" }],
+    links: [{ rel: "canonical", href: "https://cosdvl-final.vercel.app/careers" }],
   }),
 });
 

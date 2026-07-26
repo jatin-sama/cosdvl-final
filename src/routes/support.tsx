@@ -22,16 +22,83 @@ export const Route = createFileRoute("/support")({
   component: SupportPage,
   head: () => ({
     meta: [
-      { title: "Support & Help Center — COSDVL" },
+      { title: "Dermatology Support & Clinician Help Center — COSDVL" },
       {
         name: "description",
         content:
-          "Contact COSDVL support. Access doctor portals, distributor inquiry forms, request a callback, and view clinical FAQs.",
+          "COSDVL Support Center: Access doctor portals, sample requests, clinical trial data, pharmaceutical quality certificates, and distributor inquiry help.",
       },
-      { property: "og:title", content: "COSDVL Support Center" },
-      { property: "og:url", content: "/support" },
+      {
+        name: "keywords",
+        content:
+          "COSDVL Support, Dermatology Doctor Portal, Pharmaceutical Sample Request, COSDVL Help Center, Dermatology Products FAQ, Prescriber Support India",
+      },
+      { property: "og:title", content: "Dermatology Support & Clinician Help Center — COSDVL" },
+      {
+        property: "og:description",
+        content: "Medical professional support, clinician sample inquiries, distributor help, and dermatology FAQs.",
+      },
+      { property: "og:url", content: "https://cosdvl-final.vercel.app/support" },
+      { property: "og:image", content: "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "COSDVL Support & Clinician Help Center" },
+      {
+        name: "twitter:description",
+        content: "Access doctor sample requests, clinical information, product support, and distribution inquiries.",
+      },
     ],
-    links: [{ rel: "canonical", href: "/support" }],
+    links: [{ rel: "canonical", href: "https://cosdvl-final.vercel.app/support" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        innerHTML: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "Are COSDVL formulations suitable for compromised skin barriers?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Yes. Many of our core products, particularly the Ceramide Restore Concentrate, are formulated specifically with biomimetic lipid complexes that restore skin barriers. However, we advise patients with severely compromised skin or eczema flares to consult their dermatologist before introducing new active formulas.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "Can COSDVL products be integrated with medical prescription treatments?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Absolutely. Our formulas are engineered with physiological pH balance parameters, minimizing cellular stress, making them ideal companions for topical retinoid or acne treatments. Please share our formulation sheets (available in the Download Center) with your treating clinician for direct guidance.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "How do I register as an authorized medical distributor?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Medical clinics and pharmacies can apply for commercial accounts. Please fill out our Distributor inquiry form below or schedule a callback with our medical logistics manager, submitting clinical license details for validation.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "What is your clinical safety validation process?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Every formulation undergoes independent skin tolerance patch testing, chemical stability logs (under different temperature profiles), and double-blind clinical trials. We do not test ingredients on animals.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "How long does shipping take for medical samples?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "For verified clinical institutions, sample deliveries are completed within 3 to 5 business days in domestic territories. International distribution periods vary based on local customs and temperature-controlled logistics constraints.",
+              },
+            },
+          ],
+        }),
+      },
+    ],
   }),
 });
 

@@ -6,16 +6,32 @@ export const Route = createFileRoute("/science")({
   component: SciencePage,
   head: () => ({
     meta: [
-      { title: "Our Science — Evidence-Based Dermatology" },
+      { title: "Dermatological Innovation & Clinical Science — COSDVL" },
       {
         name: "description",
         content:
-          "COSDVL's science-backed approach to dermatology: research, innovation, and clinical excellence.",
+          "Discover COSDVL's evidence-based dermatological science: Active clinical molecules, cellular bio-compatibility, skin barrier restoration & pharmaceutical R&D.",
       },
-      { property: "og:title", content: "Our Science" },
-      { property: "og:url", content: "/science" },
+      {
+        name: "keywords",
+        content:
+          "Dermatological Science, COSDVL Innovation, Evidence-Based Dermatology, Skin Barrier Research, Active Cosmetic Ingredients, Clinical Trial Skincare",
+      },
+      { property: "og:title", content: "Dermatological Innovation & Clinical Science — COSDVL" },
+      {
+        property: "og:description",
+        content: "Science-backed approach to dermatology: research, bio-compatible active molecules & clinical excellence.",
+      },
+      { property: "og:url", content: "https://cosdvl-final.vercel.app/science" },
+      { property: "og:image", content: "https://cosdvl-final.vercel.app/COSDVL%20LOGO.png" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "COSDVL Science & Dermatological Innovation" },
+      {
+        name: "twitter:description",
+        content: "Research-driven active molecules and evidence-based clinical dermatology.",
+      },
     ],
-    links: [{ rel: "canonical", href: "/science" }],
+    links: [{ rel: "canonical", href: "https://cosdvl-final.vercel.app/science" }],
   }),
 });
 
