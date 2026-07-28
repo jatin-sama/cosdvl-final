@@ -4,6 +4,7 @@ import { motion, useInView } from "framer-motion";
 import { ShieldCheck, ArrowRight, Building2, Handshake, Stethoscope, Award, Mail } from "lucide-react";
 import { toast } from "sonner";
 import { sendEmailAction } from "../lib/email-action";
+import { submitToWeb3Forms } from "../lib/client-email";
 
 export const Route = createFileRoute("/partner")({
   component: PartnerPage,
@@ -155,7 +156,17 @@ function PartnerPage() {
     };
 
     try {
+      // 1. Call Web3Forms from browser (client-side — Web3Forms blocks server-side requests)
+      submitToWeb3Forms({
+        name: payload.name,
+        email: payload.email,
+        subject: `COSDVL Partner Inquiry - ${payload.name}`,
+        message: `Organization: ${payload.organization || "N/A"}\nPhone: ${payload.phone || "N/A"}\nPartner Type: ${payload.jobTitle || "N/A"}\n\nMessage:\n${payload.message || ""}`,
+      });
+
+      // 2. Also dispatch via Resend on the server as a fallback
       await sendEmailAction({ data: payload });
+
       toast.success("Partnership inquiry submitted successfully!", {
         description: "Our corporate partnerships desk will review your details and connect with you shortly.",
       });

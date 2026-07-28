@@ -4,6 +4,7 @@ import { motion, useInView } from "framer-motion";
 import { Mail, MapPin, ArrowRight, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { sendEmailAction } from "../lib/email-action";
+import { submitToWeb3Forms } from "../lib/client-email";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
@@ -129,7 +130,17 @@ function ContactPage() {
     };
 
     try {
+      // 1. Call Web3Forms from browser (client-side — Web3Forms blocks server-side requests)
+      submitToWeb3Forms({
+        name: payload.name,
+        email: payload.email,
+        subject: `COSDVL Contact Form - ${payload.name}`,
+        message: `Organization: ${payload.organization || "N/A"}\n\nMessage:\n${payload.message || ""}`,
+      });
+
+      // 2. Also dispatch via Resend on the server as a fallback
       await sendEmailAction({ data: payload });
+
       toast.success("Message sent successfully!", {
         description: "Our liaison team has received your message and will follow up with you shortly.",
       });

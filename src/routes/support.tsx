@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { sendEmailAction } from "../lib/email-action";
+import { submitToWeb3Forms } from "../lib/client-email";
 
 export const Route = createFileRoute("/support")({
   component: SupportPage,
@@ -212,6 +213,15 @@ function SupportPage() {
     };
 
     try {
+      // 1. Call Web3Forms from browser
+      submitToWeb3Forms({
+        name: payload.name,
+        email: payload.email,
+        subject: `COSDVL Callback Request - ${phone}`,
+        message: payload.message || "",
+      });
+
+      // 2. Resend server-side fallback
       const res = await sendEmailAction({ data: payload });
       if (res.success) {
         toast.success("Callback request submitted successfully", {
@@ -260,6 +270,15 @@ function SupportPage() {
     };
 
     try {
+      // 1. Call Web3Forms from browser
+      submitToWeb3Forms({
+        name: payload.name,
+        email: payload.email,
+        subject: `COSDVL Support Inquiry - ${payload.formType.toUpperCase()} from ${payload.name}`,
+        message: payload.message || "",
+      });
+
+      // 2. Resend server-side fallback
       const res = await sendEmailAction({ data: payload });
       if (res.success) {
         toast.success("Thank you for your message", {
