@@ -15,6 +15,31 @@ export interface SubmissionPayload {
 }
 
 function getEnvVariable(key: string): string | undefined {
+  if (key === "WEB3FORMS_ACCESS_KEY") {
+    const val =
+      process.env.WEB3FORMS_ACCESS_KEY ||
+      process.env.VITE_WEB3FORMS_ACCESS_KEY ||
+      (import.meta as any).env?.WEB3FORMS_ACCESS_KEY ||
+      (import.meta as any).env?.VITE_WEB3FORMS_ACCESS_KEY;
+    if (val) return val;
+  }
+  if (key === "RESEND_API_KEY") {
+    const val =
+      process.env.RESEND_API_KEY ||
+      process.env.VITE_RESEND_API_KEY ||
+      (import.meta as any).env?.RESEND_API_KEY ||
+      (import.meta as any).env?.VITE_RESEND_API_KEY;
+    if (val) return val;
+  }
+  if (key === "NOTIFICATION_EMAIL") {
+    const val =
+      process.env.NOTIFICATION_EMAIL ||
+      process.env.VITE_NOTIFICATION_EMAIL ||
+      (import.meta as any).env?.NOTIFICATION_EMAIL ||
+      (import.meta as any).env?.VITE_NOTIFICATION_EMAIL;
+    if (val) return val;
+  }
+
   const viteKey = `VITE_${key}`;
   if (typeof process !== "undefined" && process.env) {
     if (process.env[key]) return process.env[key];
