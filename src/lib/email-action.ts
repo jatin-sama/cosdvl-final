@@ -15,13 +15,16 @@ export interface SubmissionPayload {
 }
 
 function getEnvVariable(key: string): string | undefined {
-  if (typeof process !== "undefined" && process.env && process.env[key]) {
-    return process.env[key];
+  const viteKey = `VITE_${key}`;
+  if (typeof process !== "undefined" && process.env) {
+    if (process.env[key]) return process.env[key];
+    if (process.env[viteKey]) return process.env[viteKey];
   }
   try {
     const metaEnv = (import.meta as any).env;
-    if (metaEnv && metaEnv[key]) {
-      return metaEnv[key];
+    if (metaEnv) {
+      if (metaEnv[key]) return metaEnv[key];
+      if (metaEnv[viteKey]) return metaEnv[viteKey];
     }
   } catch (_) {
     // Ignore metaEnv error
@@ -175,23 +178,29 @@ export const sendEmailAction = createServerFn({ method: "POST" })
       // 1. Try Web3Forms if key present
       if (web3Key && web3Key.trim().length > 0) {
         try {
+          const web3Payload: Record<string, any> = {
+            access_key: web3Key.trim(),
+            subject: subject,
+            from_name: "COSDVL Web Portal",
+            name: name,
+            email: email,
+            message: textBody,
+          };
+
           const response = await fetch("https://api.web3forms.com/submit", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              access_key: web3Key.trim(),
-              subject: subject,
-              from_name: "COSDVL Web Portal",
-              to_email: recipient,
-              name: name,
-              email: email,
-              message: textBody,
-            }),
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json",
+            },
+            body: JSON.stringify(web3Payload),
           });
           const parsed = await parseResponseJsonSafely(response);
           if (parsed.success) {
             console.log("[Email Action] Successfully dispatched email via Web3Forms.");
             return { success: true, service: "web3forms" };
+          } else {
+            console.error("[Email Action] Web3Forms API returned error:", parsed.data || response.statusText);
           }
         } catch (err) {
           console.warn("[Email Action] Web3Forms dispatch error:", err);
