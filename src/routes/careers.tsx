@@ -27,8 +27,10 @@ export const Route = createFileRoute("/careers")({
       {
         name: "keywords",
         content:
-          "COSDVL Careers, Pharma Jobs Mumbai, Dermatology Scientist Jobs, Medical Representative Opportunities Thane, Cosmetic Formulation Jobs India",
+          "COSDVL, COSDVL Careers, COSDVL Jobs, Pharma Jobs Mumbai, Dermatology Scientist Jobs, Medical Representative Opportunities Thane, Cosmetic Formulation Jobs India",
       },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      { property: "og:site_name", content: "COSDVL Pharmaceuticals" },
       { property: "og:title", content: "Pharmaceutical & Dermatology Careers — COSDVL" },
       {
         property: "og:description",
@@ -40,8 +42,9 @@ export const Route = createFileRoute("/careers")({
       { name: "twitter:title", content: "COSDVL Pharmaceutical Careers" },
       {
         name: "twitter:description",
-        content: "Join COSDVL Pharmaceuticals in advancing evidence-based dermatology.",
+        content: "Explore careers in pharmaceutical formulation, clinical trials, medical sales & dermatology innovation.",
       },
+      { name: "twitter:image", content: "https://cosdvl.com/COSDVL%20LOGO.png" },
     ],
     links: [{ rel: "canonical", href: "https://cosdvl.com/careers" }],
   }),

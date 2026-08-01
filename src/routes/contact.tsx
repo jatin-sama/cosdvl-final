@@ -19,8 +19,10 @@ export const Route = createFileRoute("/contact")({
       {
         name: "keywords",
         content:
-          "COSDVL Address, COSDVL Contact, COSDVL Ghansoli Rabale Thane, Dermatology Company Contact Mumbai, Cosmetic Manufacturer Office Navi Mumbai, COSDVL Email Phone",
+          "COSDVL, COSDVL Address, COSDVL Contact, COSDVL Email, COSDVL Phone, COSDVL Headquarters, COSDVL Ghansoli Rabale Thane, Dermatology Company Contact Mumbai, Cosmetic Manufacturer Office Navi Mumbai",
       },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      { property: "og:site_name", content: "COSDVL Pharmaceuticals" },
       { property: "og:title", content: "Contact COSDVL Pharmaceuticals — Headquarters & Inquiries" },
       {
         property: "og:description",
@@ -35,8 +37,34 @@ export const Route = createFileRoute("/contact")({
         name: "twitter:description",
         content: "Headquarters & direct contact for COSDVL Pharmaceuticals Pvt. Ltd. in Navi Mumbai, Thane, India.",
       },
+      { name: "twitter:image", content: "https://cosdvl.com/COSDVL%20LOGO.png" },
     ],
     links: [{ rel: "canonical", href: "https://cosdvl.com/contact" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          "name": "Contact COSDVL Pharmaceuticals",
+          "url": "https://cosdvl.com/contact",
+          "mainEntity": {
+            "@type": "MedicalBusiness",
+            "name": "COSDVL Pharmaceuticals Pvt. Ltd.",
+            "telephone": "+91-9172103303",
+            "email": "cosdvlpharmaceutical@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "301, Third Floor, Trupti Enclave, H. No. 0118/50-70, Ghansoli, Rabale, Thane",
+              "addressLocality": "Navi Mumbai",
+              "addressRegion": "Maharashtra",
+              "postalCode": "400701",
+              "addressCountry": "IN"
+            }
+          }
+        })
+      }
+    ]
   }),
 });
 

@@ -23,8 +23,10 @@ export const Route = createFileRoute("/products")({
       {
         name: "keywords",
         content:
-          "Dermatology Products India, Sunscreen Gel SPF 50, Glutathione Facewash, Clobetasol Cream, Luliconazole Cream, Levocetirizine Tablets, Finasteride Tablets, Itraconazole 100mg 200mg Capsules, Ketoconazole Soap Shampoo, Kojic Acid Cream, Hydroquinone Cream, COSDVL Portfolio",
+          "COSDVL, COSDVL Products, COSDVL Dermatology Portfolio, COSDVL Formulations, Sunscreen Gel SPF 50, Glutathione Facewash, Clobetasol Cream, Luliconazole Cream, Levocetirizine Tablets, Finasteride Tablets, Itraconazole Capsules, Ketoconazole Soap, Kojic Acid Cream, COSDVL India",
       },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      { property: "og:site_name", content: "COSDVL Pharmaceuticals" },
       { property: "og:title", content: "Dermatology & Cosmetics Portfolio — COSDVL Pharmaceuticals" },
       {
         property: "og:description",
@@ -39,8 +41,36 @@ export const Route = createFileRoute("/products")({
         name: "twitter:description",
         content: "Explore evidence-based dermatology formulations and pharmaceutical active skincare catalog.",
       },
+      { name: "twitter:image", content: "https://cosdvl.com/COSDVL%20LOGO.png" },
     ],
     links: [{ rel: "canonical", href: "https://cosdvl.com/products" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          "name": "COSDVL Dermatology & Cosmetic Formulations",
+          "url": "https://cosdvl.com/products",
+          "numberOfItems": PRODUCTS.length,
+          "itemListElement": PRODUCTS.slice(0, 10).map((p, idx) => ({
+            "@type": "ListItem",
+            "position": idx + 1,
+            "item": {
+              "@type": "Product",
+              "name": p.name,
+              "category": p.category,
+              "description": p.subtitle,
+              "image": p.image ? `https://cosdvl.com${p.image}` : "https://cosdvl.com/COSDVL%20LOGO.png",
+              "brand": {
+                "@type": "Brand",
+                "name": "COSDVL"
+              }
+            }
+          }))
+        })
+      }
+    ]
   }),
 });
 

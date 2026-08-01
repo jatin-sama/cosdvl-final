@@ -16,8 +16,10 @@ export const Route = createFileRoute("/science")({
       {
         name: "keywords",
         content:
-          "Dermatological Science, COSDVL Innovation, Evidence-Based Dermatology, Skin Barrier Research, Active Cosmetic Ingredients, Clinical Trial Skincare",
+          "COSDVL, COSDVL Science, COSDVL Innovation, Dermatological Science, Evidence-Based Dermatology, Skin Barrier Research, Active Cosmetic Ingredients, Clinical Trial Skincare",
       },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      { property: "og:site_name", content: "COSDVL Pharmaceuticals" },
       { property: "og:title", content: "Dermatological Innovation & Clinical Science — COSDVL" },
       {
         property: "og:description",
@@ -31,8 +33,26 @@ export const Route = createFileRoute("/science")({
         name: "twitter:description",
         content: "Research-driven active molecules and evidence-based clinical dermatology.",
       },
+      { name: "twitter:image", content: "https://cosdvl.com/COSDVL%20LOGO.png" },
     ],
     links: [{ rel: "canonical", href: "https://cosdvl.com/science" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "MedicalWebPage",
+          "name": "COSDVL Dermatological Innovation & Clinical Science",
+          "url": "https://cosdvl.com/science",
+          "aspect": ["Overview", "Research", "Formulation"],
+          "publisher": {
+            "@type": "Organization",
+            "name": "COSDVL Pharmaceuticals Pvt. Ltd.",
+            "logo": "https://cosdvl.com/COSDVL%20LOGO.png"
+          }
+        })
+      }
+    ]
   }),
 });
 

@@ -19,8 +19,10 @@ export const Route = createFileRoute("/partner")({
       {
         name: "keywords",
         content:
-          "COSDVL B2B Partner, Medical Distribution Dermatology, Pharmaceutical Franchise Supply India, Hospital Skincare Supplier, Dermatology Distributor Opportunity",
+          "COSDVL, COSDVL Partner, COSDVL B2B Partner, Medical Distribution Dermatology, Pharmaceutical Franchise Supply India, Hospital Skincare Supplier, Dermatology Distributor Opportunity",
       },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      { property: "og:site_name", content: "COSDVL Pharmaceuticals" },
       { property: "og:title", content: "B2B Partnership & Medical Distribution — COSDVL Pharmaceuticals" },
       {
         property: "og:description",
@@ -34,6 +36,7 @@ export const Route = createFileRoute("/partner")({
         name: "twitter:description",
         content: "B2B commercial distribution and medical clinic procurement partnerships.",
       },
+      { name: "twitter:image", content: "https://cosdvl.com/COSDVL%20LOGO.png" },
     ],
     links: [{ rel: "canonical", href: "https://cosdvl.com/partner" }],
   }),

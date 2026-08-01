@@ -20,24 +20,28 @@ export const Route = createFileRoute("/")({
   component: HomePage,
   head: () => ({
     meta: [
-      { title: "COSDVL Pharmaceuticals — Premium Dermatology & Cosmetic Solutions" },
+      { title: "COSDVL Pharmaceuticals — Premium Dermatology & Cosmetic Solutions India" },
       {
         name: "description",
         content:
-          "COSDVL Pharmaceuticals Pvt. Ltd. delivers evidence-based dermatology, SPF 50+ sunscreen gels, glutathione face washes, antifungal creams & topical treatments trusted by doctors across India.",
+          "COSDVL Pharmaceuticals Pvt. Ltd. — Official website for evidence-based dermatology, SPF 50+ sunscreen gels, glutathione face washes, depigmenting creams & clinical skincare trusted by dermatologists across India.",
       },
       {
         name: "keywords",
         content:
-          "Dermatology Pharmaceuticals, Cosmetic Skincare Manufacturer, Sunscreen Gel SPF 50, Glutathione Facewash, Antifungal Cream, Kojic Acid Skin Lightening, Finasteride Tablets, Levocetirizine Tablets, Itraconazole Capsules, Evidence Based Dermatology, COSDVL India",
+          "COSDVL, COSDVL Pharmaceuticals, COSDVL India, COSDVL Skincare, COSDVL Products, COSDVL Sunscreen, COSDVL Facewash, Dermatology Pharmaceuticals, Sunscreen Gel SPF 50, Glutathione Facewash, Antifungal Cream, Kojic Acid Cream, Finasteride Tablets, Levocetirizine Tablets, Itraconazole Capsules, Evidence Based Dermatology",
       },
-      { property: "og:title", content: "COSDVL Pharmaceuticals — Premium Dermatology & Cosmetic Solutions" },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      { property: "og:site_name", content: "COSDVL Pharmaceuticals" },
+      { property: "og:title", content: "COSDVL Pharmaceuticals — Premium Dermatology & Cosmetic Solutions India" },
       {
         property: "og:description",
-        content: "Evidence-based dermatology, SPF 50+ sunscreen gels, glutathione face washes & clinical treatments trusted by dermatologists.",
+        content: "Official website of COSDVL Pharmaceuticals. Evidence-based dermatology, SPF 50+ sunscreen gels, glutathione face washes & clinical treatments trusted by healthcare professionals.",
       },
+      { property: "og:type", content: "website" },
       { property: "og:url", content: "https://cosdvl.com/" },
       { property: "og:image", content: "https://cosdvl.com/COSDVL%20LOGO.png" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "COSDVL Pharmaceuticals — Dermatology & Skincare Innovation" },
       {
         name: "twitter:description",
@@ -46,6 +50,41 @@ export const Route = createFileRoute("/")({
       { name: "twitter:image", content: "https://cosdvl.com/COSDVL%20LOGO.png" },
     ],
     links: [{ rel: "canonical", href: "https://cosdvl.com/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What products does COSDVL Pharmaceuticals offer?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "COSDVL Pharmaceuticals offers evidence-based dermatology products including Uv Touch Matte Sunscreen Gel SPF 50+, Cosgluta 3G Facewash Gel, Cojicos Lite Cream, Melahyde Cream, DVKET Ketoconazole Soap, and prescription formulations trusted by clinicians across India."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are COSDVL formulations WHO-GMP certified?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, COSDVL formulations are manufactured under strict WHO-GMP and ISO 22716 standards to ensure pharmaceutical purity, safety, and clinical efficacy."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Where is COSDVL Pharmaceuticals located?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "COSDVL Pharmaceuticals Pvt. Ltd. is headquartered in Navi Mumbai, Maharashtra, India."
+              }
+            }
+          ]
+        })
+      }
+    ]
   }),
 });
 

@@ -16,8 +16,10 @@ export const Route = createFileRoute("/quality")({
       {
         name: "keywords",
         content:
-          "COSDVL Quality Assurance, GMP Manufacturing Dermatology, ISO Certified Skincare India, Pharmaceutical Grade Quality, Dermatological Safety Compliance",
+          "COSDVL, COSDVL Quality, COSDVL Quality Assurance, GMP Manufacturing Dermatology, ISO Certified Skincare India, Pharmaceutical Grade Quality, Dermatological Safety Compliance",
       },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      { property: "og:site_name", content: "COSDVL Pharmaceuticals" },
       { property: "og:title", content: "Pharmaceutical Quality Assurance & Standards — COSDVL" },
       {
         property: "og:description",
@@ -31,8 +33,25 @@ export const Route = createFileRoute("/quality")({
         name: "twitter:description",
         content: "Maintaining strict pharmaceutical-grade manufacturing and clinical safety standards.",
       },
+      { name: "twitter:image", content: "https://cosdvl.com/COSDVL%20LOGO.png" },
     ],
     links: [{ rel: "canonical", href: "https://cosdvl.com/quality" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "MedicalWebPage",
+          "name": "COSDVL Quality Assurance & Manufacturing Standards",
+          "url": "https://cosdvl.com/quality",
+          "publisher": {
+            "@type": "Organization",
+            "name": "COSDVL Pharmaceuticals Pvt. Ltd.",
+            "logo": "https://cosdvl.com/COSDVL%20LOGO.png"
+          }
+        })
+      }
+    ]
   }),
 });
 

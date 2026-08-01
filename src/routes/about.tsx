@@ -18,8 +18,10 @@ export const Route = createFileRoute("/about")({
       {
         name: "keywords",
         content:
-          "About COSDVL, COSDVL Pharmaceuticals Pvt Ltd, Dermatology Company India, Cosmetic Formulations Manufacturer, Pharmaceutical R&D Dermatology, Navi Mumbai Thane Pharma Company",
+          "COSDVL, About COSDVL, COSDVL Pharmaceuticals Pvt Ltd, COSDVL Company Profile, COSDVL India, Dermatology Company India, Cosmetic Formulations Manufacturer, Pharmaceutical R&D Dermatology, Navi Mumbai Thane Pharma Company",
       },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      { property: "og:site_name", content: "COSDVL Pharmaceuticals" },
       { property: "og:title", content: "About COSDVL Pharmaceuticals — Science, Quality & Trust" },
       {
         property: "og:description",
@@ -34,8 +36,27 @@ export const Route = createFileRoute("/about")({
         name: "twitter:description",
         content: "Developing evidence-based dermatology solutions backed by science, quality and clinical trust.",
       },
+      { name: "twitter:image", content: "https://cosdvl.com/COSDVL%20LOGO.png" },
     ],
     links: [{ rel: "canonical", href: "https://cosdvl.com/about" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          "name": "About COSDVL Pharmaceuticals",
+          "url": "https://cosdvl.com/about",
+          "mainEntity": {
+            "@type": "Organization",
+            "name": "COSDVL Pharmaceuticals Pvt. Ltd.",
+            "alternateName": "COSDVL Dermatology",
+            "url": "https://cosdvl.com/",
+            "logo": "https://cosdvl.com/COSDVL%20LOGO.png"
+          }
+        })
+      }
+    ]
   }),
 });
 

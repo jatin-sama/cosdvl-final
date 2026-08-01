@@ -32,8 +32,10 @@ export const Route = createFileRoute("/support")({
       {
         name: "keywords",
         content:
-          "COSDVL Support, Dermatology Doctor Portal, Pharmaceutical Sample Request, COSDVL Help Center, Dermatology Products FAQ, Prescriber Support India",
+          "COSDVL, COSDVL Support, Dermatology Doctor Portal, Pharmaceutical Sample Request, COSDVL Help Center, Dermatology Products FAQ, Prescriber Support India",
       },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      { property: "og:site_name", content: "COSDVL Pharmaceuticals" },
       { property: "og:title", content: "Dermatology Support & Clinician Help Center — COSDVL" },
       {
         property: "og:description",
@@ -45,8 +47,9 @@ export const Route = createFileRoute("/support")({
       { name: "twitter:title", content: "COSDVL Support & Clinician Help Center" },
       {
         name: "twitter:description",
-        content: "Access doctor sample requests, clinical information, product support, and distribution inquiries.",
+        content: "Medical professional support, clinician sample inquiries, distributor help, and dermatology FAQs.",
       },
+      { name: "twitter:image", content: "https://cosdvl.com/COSDVL%20LOGO.png" },
     ],
     links: [{ rel: "canonical", href: "https://cosdvl.com/support" }],
     scripts: [

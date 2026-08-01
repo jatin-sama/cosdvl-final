@@ -22,8 +22,10 @@ export const Route = createFileRoute("/research")({
       {
         name: "keywords",
         content:
-          "COSDVL Clinical Research, Dermatology Trials India, Barrier Repair Study, Active Skincare Molecules R&D, Double Blind Dermatology Studies",
+          "COSDVL, COSDVL Research, COSDVL Clinical Research, Dermatology Trials India, Barrier Repair Study, Active Skincare Molecules R&D, Double Blind Dermatology Studies",
       },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      { property: "og:site_name", content: "COSDVL Pharmaceuticals" },
       { property: "og:title", content: "Clinical Research & Scientific Publications — COSDVL" },
       {
         property: "og:description",
@@ -37,8 +39,25 @@ export const Route = createFileRoute("/research")({
         name: "twitter:description",
         content: "Scientific innovation, clinical trial protocols, and bio-compatible active formulation research.",
       },
+      { name: "twitter:image", content: "https://cosdvl.com/COSDVL%20LOGO.png" },
     ],
     links: [{ rel: "canonical", href: "https://cosdvl.com/research" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "MedicalWebPage",
+          "name": "COSDVL Dermatology Clinical Research & Publications",
+          "url": "https://cosdvl.com/research",
+          "publisher": {
+            "@type": "Organization",
+            "name": "COSDVL Pharmaceuticals Pvt. Ltd.",
+            "logo": "https://cosdvl.com/COSDVL%20LOGO.png"
+          }
+        })
+      }
+    ]
   }),
 });
 
