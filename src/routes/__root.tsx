@@ -110,8 +110,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://cosdvl.com/" },
-      { property: "og:image", content: "https://cosdvl.com/COSDVL%20LOGO.png" },
-      { property: "og:image:alt", content: "COSDVL Pharmaceuticals Pvt. Ltd. Brand Logo" },
+      { property: "og:image", content: "https://cosdvl.com/og-preview.png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "COSDVL Pharmaceuticals — Science. Innovation. Skin Enlightenment." },
       { property: "og:locale", content: "en_US" },
 
       // Twitter Cards
@@ -121,7 +123,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         name: "twitter:description",
         content: "Evidence-based dermatological solutions & high-efficacy formulations trusted by healthcare professionals.",
       },
-      { name: "twitter:image", content: "https://cosdvl.com/COSDVL%20LOGO.png" },
+      { name: "twitter:image", content: "https://cosdvl.com/og-preview.png" },
     ],
     links: [
       {
