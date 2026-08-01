@@ -134,7 +134,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,300;1,14..32,400&display=swap",
       },
     ],
   }),
@@ -152,7 +152,7 @@ function RootShell({ children }: { children: ReactNode }) {
         "@type": "MedicalBusiness",
         "@id": "https://cosdvl.com/#organization",
         "name": "COSDVL Pharmaceuticals Pvt. Ltd.",
-        "alternateName": "COSDVL Dermatology",
+        "alternateName": ["COSDVL", "COSDVL Dermatology", "COSDVL India", "COSDVL Skincare"],
         "url": "https://cosdvl.com/",
         "logo": "https://cosdvl.com/COSDVL%20LOGO.png",
         "image": "https://cosdvl.com/COSDVL%20LOGO.png",
@@ -178,10 +178,20 @@ function RootShell({ children }: { children: ReactNode }) {
         ]
       },
       {
+        "@type": "Brand",
+        "@id": "https://cosdvl.com/#brand",
+        "name": "COSDVL",
+        "alternateName": ["COSDVL Pharmaceuticals", "COSDVL Dermatology", "COSDVL Skincare"],
+        "logo": "https://cosdvl.com/COSDVL%20LOGO.png",
+        "url": "https://cosdvl.com/",
+        "description": "COSDVL is a premier pharmaceutical dermatology brand delivering evidence-based skincare formulations across India and globally."
+      },
+      {
         "@type": "WebSite",
         "@id": "https://cosdvl.com/#website",
         "url": "https://cosdvl.com/",
         "name": "COSDVL Pharmaceuticals",
+        "alternateName": "COSDVL",
         "description": "Innovation for the Skin Enlightenment — Evidence-Based Dermatology Solutions",
         "publisher": {
           "@id": "https://cosdvl.com/#organization"

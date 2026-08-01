@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, type ReactNode } from "react";
 import { motion, useInView } from "framer-motion";
+import { Shield, Award, CheckCircle, Microscope, Truck, FlaskConical, ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/quality")({
   component: QualityPage,
@@ -38,7 +39,7 @@ export const Route = createFileRoute("/quality")({
 function Reveal({
   children,
   delay = 0,
-  y = 32,
+  y = 28,
   className = "",
 }: {
   children: ReactNode;
@@ -47,13 +48,13 @@ function Reveal({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: true, margin: "-70px" });
   return (
     <motion.div
       ref={ref}
       initial={{ opacity: 0, y }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 1, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 1.1, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
@@ -63,154 +64,277 @@ function Reveal({
 
 const STEPS = [
   {
+    icon: Microscope,
     title: "Research",
-    copy: "Peer-reviewed dermatological studies inform every formula. We synthesize years of scientific literature to identify the most effective active ingredients.",
+    copy: "Peer-reviewed dermatological studies inform every formula. We synthesise years of scientific literature to identify the most effective active ingredients.",
   },
   {
+    icon: FlaskConical,
     title: "Development",
-    copy: "In-house chemists engineer stable, high-efficacy actives. Formulations are optimized for skin penetration, stability, and synergistic performance.",
+    copy: "In-house chemists engineer stable, high-efficacy actives. Formulations are optimised for skin penetration, stability, and synergistic performance.",
   },
   {
+    icon: Shield,
     title: "Manufacturing",
-    copy: "GMP-certified facilities under continuous audit. Every batch is produced under pharmaceutical-grade standards.",
+    copy: "GMP-certified facilities under continuous audit. Every batch is produced under pharmaceutical-grade standards with full traceability.",
   },
   {
+    icon: CheckCircle,
     title: "Quality Testing",
-    copy: "Batch-level clinical safety and stability validation. Independent lab testing confirms efficacy and tolerability.",
+    copy: "Batch-level clinical safety and stability validation. Independent lab testing confirms efficacy and tolerability before release.",
   },
   {
+    icon: Truck,
     title: "Distribution",
     copy: "Temperature-controlled logistics across every market. Proper handling ensures product integrity from production to patient.",
   },
 ];
 
+const CERTIFICATIONS = [
+  {
+    icon: Shield,
+    cert: "WHO-GMP Certification",
+    desc: "World Health Organization Good Manufacturing Practices compliance for all production facilities and supply chain protocols.",
+    badge: "WHO-GMP",
+  },
+  {
+    icon: Award,
+    cert: "ISO 22716",
+    desc: "International cosmetics manufacturing standards, implementing Good Manufacturing Practices for cosmetic products.",
+    badge: "ISO 22716",
+  },
+  {
+    icon: CheckCircle,
+    cert: "Dermatological Testing",
+    desc: "Clinical evaluation by board-certified dermatologists and rigorous patch testing validation for all formulations.",
+    badge: "Derm. Tested",
+  },
+  {
+    icon: FlaskConical,
+    cert: "Stability Testing",
+    desc: "Accelerated and real-time stability studies per ICH guidelines ensuring product integrity throughout shelf life.",
+    badge: "ICH Compliant",
+  },
+  {
+    icon: Microscope,
+    cert: "Heavy Metal Testing",
+    desc: "Comprehensive ICP-MS analysis for all heavy metals ensuring safety standards across all product categories.",
+    badge: "Safety Verified",
+  },
+  {
+    icon: Shield,
+    cert: "Microbiological Testing",
+    desc: "Sterility and contamination assays including TAMC, TYMC, and pathogen screening for product integrity.",
+    badge: "Sterile Assured",
+  },
+];
+
 function QualityPage() {
   return (
-    <div className="bg-canvas text-ink overflow-x-hidden pt-20 md:pt-24">
-      {/* Hero Section */}
-      <section className="relative pt-32 md:pt-48 pb-20 md:pb-32 px-6 md:px-10">
+    <div className="bg-[#FAFAF8] text-[#0B1629] overflow-x-hidden pt-20 md:pt-24">
+
+      {/* ─── Hero ─── */}
+      <section className="relative pt-28 sm:pt-40 md:pt-52 pb-20 md:pb-32 px-6 md:px-10">
         <div className="mx-auto max-w-[1400px]">
           <Reveal>
-            <p className="eyebrow mb-6">Quality Assurance</p>
+            <p className="eyebrow mb-5">Quality Assurance</p>
           </Reveal>
-          <Reveal delay={0.05}>
-            <h1 className="font-display text-5xl md:text-7xl lg:text-8xl text-ink leading-[1.05] text-balance">
+          <Reveal delay={0.06}>
+            <h1
+              className="font-display font-light text-[#0B1629] leading-[1.05] text-balance max-w-5xl"
+              style={{ fontSize: "clamp(2.75rem, 6.5vw, 6rem)" }}
+            >
               From molecule to
               <br />
-              <span className="italic">medicine cabinet.</span>
+              <em className="italic text-[#2B5BA8]" style={{ fontWeight: 300 }}>
+                medicine cabinet.
+              </em>
             </h1>
           </Reveal>
+          <Reveal delay={0.14}>
+            <p className="mt-8 text-[#445571] text-[15.5px] leading-[1.85] max-w-xl font-light">
+              Quality at COSDVL is not a department or a compliance checkbox. It is the fundamental
+              discipline that governs every decision, from ingredient sourcing to final packaging.
+            </p>
+          </Reveal>
         </div>
       </section>
 
-      {/* Timeline Section */}
-      <section className="py-32 md:py-48 px-6 md:px-10 bg-white">
+      {/* ─── Process Timeline ─── */}
+      <section className="py-24 md:py-40 px-6 md:px-10 bg-white border-y border-[#E4E4E0]/50">
         <div className="mx-auto max-w-[1400px]">
           <Reveal>
-            <div className="max-w-3xl mb-24">
-              <p className="eyebrow mb-6">Our Process</p>
-              <h2 className="font-display text-4xl md:text-6xl text-ink leading-[1.05] text-balance">
-                Five steps to pharmaceutical
-                <span className="italic"> excellence.</span>
+            <div className="max-w-2xl mb-20">
+              <p className="eyebrow mb-5">Our Process</p>
+              <h2
+                className="font-display font-light text-[#0B1629] leading-[1.06]"
+                style={{ fontSize: "clamp(2rem, 4vw, 3.25rem)" }}
+              >
+                Five stages of pharmaceutical{" "}
+                <em className="italic" style={{ fontWeight: 300 }}>excellence.</em>
               </h2>
             </div>
           </Reveal>
 
-          <div className="relative mx-auto max-w-3xl">
-            <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-line md:-translate-x-1/2" />
-            {STEPS.map((s, i) => (
-              <Reveal key={s.title} delay={i * 0.05}>
-                <div
-                  className={`relative mb-16 md:mb-24 md:grid md:grid-cols-2 md:gap-16 ${
-                    i % 2 ? "md:[direction:rtl]" : ""
-                  }`}
-                >
-                  <div className="pl-16 md:pl-0 md:pr-12 [direction:ltr]">
-                    <div className="absolute left-6 md:left-1/2 -translate-x-1/2 -translate-y-1 grid h-3 w-3 place-items-center">
-                      <span className="absolute inset-0 rounded-full bg-brand" />
-                      <span className="absolute -inset-3 rounded-full border border-brand/30 animate-ping" />
+          {/* Horizontal step flow on desktop */}
+          <div className="hidden lg:grid grid-cols-5 gap-0 mb-0">
+            {STEPS.map((s, i) => {
+              const Icon = s.icon;
+              return (
+                <Reveal key={s.title} delay={i * 0.07}>
+                  <div className={`relative p-8 ${i < 4 ? "border-r border-[#E4E4E0]/60" : ""} group`}>
+                    {/* Step connector line */}
+                    {i < 4 && (
+                      <div className="absolute top-11 right-0 h-px w-8 bg-[#2B5BA8]/25 translate-x-full z-10" />
+                    )}
+                    {/* Number */}
+                    <p className="text-[9.5px] font-bold tracking-[0.2em] uppercase text-[#2B5BA8] mb-5">
+                      Step 0{i + 1}
+                    </p>
+                    {/* Icon */}
+                    <div className="h-10 w-10 border border-[#E4E4E0] bg-[#FAFAF8] flex items-center justify-center mb-6 group-hover:border-[#2B5BA8]/30 transition-colors">
+                      <Icon className="h-4.5 w-4.5 text-[#2B5BA8]" strokeWidth={1.5} />
                     </div>
-                    <p className="eyebrow mb-3 text-brand">Step 0{i + 1}</p>
-                    <h3 className="font-display text-3xl md:text-4xl text-ink">{s.title}</h3>
-                    <p className="mt-4 text-ink-soft leading-relaxed max-w-sm">{s.copy}</p>
+                    <h3
+                      className="font-display font-medium text-[#0B1629] mb-4 leading-snug"
+                      style={{ fontSize: "1.25rem" }}
+                    >
+                      {s.title}
+                    </h3>
+                    <p className="text-[13px] text-[#445571] leading-[1.85] font-light">
+                      {s.copy}
+                    </p>
                   </div>
-                  <div className="hidden md:block [direction:ltr]" />
-                </div>
-              </Reveal>
-            ))}
+                </Reveal>
+              );
+            })}
+          </div>
+
+          {/* Mobile vertical timeline */}
+          <div className="lg:hidden relative">
+            <div className="absolute left-4 top-3 bottom-3 w-px bg-gradient-to-b from-[#2B5BA8]/50 via-[#2B5BA8]/20 to-transparent" />
+            <div className="space-y-10 pl-14">
+              {STEPS.map((s, i) => {
+                const Icon = s.icon;
+                return (
+                  <Reveal key={s.title} delay={i * 0.07}>
+                    <div className="relative">
+                      {/* Dot */}
+                      <div
+                        className="absolute -left-14 top-0.5 h-3 w-3 rounded-full bg-[#2B5BA8]"
+                        style={{ boxShadow: "0 0 0 5px rgba(43,91,168,0.12)" }}
+                      />
+                      <p className="text-[9.5px] font-bold tracking-[0.2em] uppercase text-[#2B5BA8] mb-2">
+                        Step 0{i + 1}
+                      </p>
+                      <h3
+                        className="font-display font-medium text-[#0B1629] mb-2"
+                        style={{ fontSize: "1.25rem" }}
+                      >
+                        {s.title}
+                      </h3>
+                      <p className="text-[13.5px] text-[#445571] leading-[1.85] font-light max-w-sm">
+                        {s.copy}
+                      </p>
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Standards Section */}
-      <section className="py-32 md:py-48 px-6 md:px-10 bg-canvas">
+      {/* ─── Certification Showcase ─── */}
+      <section className="py-28 md:py-44 px-6 md:px-10 bg-[#FAFAF8]">
         <div className="mx-auto max-w-[1400px]">
           <Reveal>
-            <div className="max-w-3xl mb-24">
-              <p className="eyebrow mb-6">Our Standards</p>
-              <h2 className="font-display text-4xl md:text-6xl text-ink leading-[1.05] text-balance">
-                Compliance and certification across
-                <span className="italic"> global markets.</span>
+            <div className="max-w-2xl mb-16">
+              <p className="eyebrow mb-5">Standards & Compliance</p>
+              <h2
+                className="font-display font-light text-[#0B1629] leading-[1.06]"
+                style={{ fontSize: "clamp(2rem, 4vw, 3.25rem)" }}
+              >
+                Certified across{" "}
+                <em className="italic" style={{ fontWeight: 300 }}>global standards.</em>
               </h2>
             </div>
           </Reveal>
 
-          <div className="grid gap-8 md:grid-cols-2">
-            {[
-              {
-                cert: "GMP Certification",
-                desc: "Good Manufacturing Practices compliance for all production facilities.",
-              },
-              {
-                cert: "ISO 22716",
-                desc: "International cosmetics manufacturing standards and protocols.",
-              },
-              {
-                cert: "Dermatological Testing",
-                desc: "Clinical evaluation by dermatologists and patch testing validation.",
-              },
-              {
-                cert: "Stability Testing",
-                desc: "Accelerated and real-time stability studies per ICH guidelines.",
-              },
-              {
-                cert: "Heavy Metal Testing",
-                desc: "Comprehensive analysis for safety across all products.",
-              },
-              {
-                cert: "Microbiological Testing",
-                desc: "Sterility and contamination assays for product integrity.",
-              },
-            ].map((c, i) => (
-              <Reveal key={c.cert} delay={i * 0.05}>
-                <div className="border border-line p-8 rounded-sm hover:border-brand transition-colors">
-                  <h3 className="font-display text-xl text-ink mb-3">{c.cert}</h3>
-                  <p className="text-ink-soft text-[14px] leading-relaxed">{c.desc}</p>
-                </div>
-              </Reveal>
-            ))}
+          <div className="grid gap-5 md:gap-0 md:grid-cols-2 lg:grid-cols-3">
+            {CERTIFICATIONS.map((c, i) => {
+              const Icon = c.icon;
+              return (
+                <Reveal key={c.cert} delay={i * 0.07}>
+                  <div className={`group relative p-8 md:p-10 bg-white border border-[#E4E4E0]/60 hover:border-[#2B5BA8]/35 hover:shadow-[var(--shadow-md)] transition-all duration-400 ${
+                    // Create grid-like border layout
+                    i % 3 !== 2 ? "lg:border-r-0" : ""
+                  } ${i < 3 ? "md:border-b-0" : ""}`}>
+                    {/* Badge */}
+                    <div className="flex items-start justify-between mb-6">
+                      <div className="h-11 w-11 border border-[#E4E4E0] flex items-center justify-center group-hover:border-[#2B5BA8]/30 transition-colors">
+                        <Icon className="h-5 w-5 text-[#2B5BA8]" strokeWidth={1.5} />
+                      </div>
+                      <span className="text-[9px] font-bold tracking-[0.2em] uppercase text-[#4A7C59] border border-[#4A7C59]/25 px-2.5 py-1 rounded-full">
+                        {c.badge}
+                      </span>
+                    </div>
+                    <h3
+                      className="font-display font-medium text-[#0B1629] mb-3 leading-snug"
+                      style={{ fontSize: "1.25rem" }}
+                    >
+                      {c.cert}
+                    </h3>
+                    <p className="text-[13.5px] text-[#445571] leading-[1.85] font-light">
+                      {c.desc}
+                    </p>
+                    {/* Hover accent */}
+                    <div className="absolute bottom-0 left-0 h-0.5 w-0 bg-[#2B5BA8] group-hover:w-full transition-all duration-500 ease-out" />
+                  </div>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Commitment Section */}
-      <section className="py-32 md:py-48 px-6 md:px-10 bg-white">
+      {/* ─── Commitment ─── */}
+      <section className="py-28 md:py-48 px-6 md:px-10 bg-[#0B1629]">
         <div className="mx-auto max-w-3xl text-center">
           <Reveal>
-            <p className="eyebrow mb-10">Our Pledge</p>
+            <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-white/35 mb-10">
+              Our Pledge
+            </p>
           </Reveal>
           <Reveal delay={0.1}>
-            <h2 className="font-display text-4xl md:text-6xl lg:text-7xl leading-[1.05] text-ink text-balance">
-              Every batch meets
-              <span className="italic text-brand"> the highest standards</span> before reaching you.
+            <h2
+              className="font-display font-light text-white leading-[1.05] text-balance"
+              style={{ fontSize: "clamp(2.25rem, 5vw, 4.25rem)" }}
+            >
+              Every batch meets{" "}
+              <em className="italic text-white/55" style={{ fontWeight: 300 }}>
+                the highest standards
+              </em>{" "}
+              before reaching you.
             </h2>
           </Reveal>
           <Reveal delay={0.2}>
-            <p className="mt-10 text-ink-soft text-[16px] leading-[1.8] max-w-2xl mx-auto">
-              Quality is not a destination — it's an ongoing commitment. We continuously audit our
-              processes, update our standards, and invest in the latest testing methodologies to
-              ensure that every COSDVL product exceeds expectations.
+            <p className="mt-10 text-white/50 text-[15px] leading-[1.85] max-w-2xl mx-auto font-light">
+              Quality is not a destination — it is an ongoing commitment. We continuously audit
+              our processes, update our standards, and invest in the latest testing methodologies
+              to ensure that every COSDVL product exceeds expectations.
             </p>
+          </Reveal>
+          <Reveal delay={0.28}>
+            <div className="mt-12">
+              <a
+                href="/contact"
+                className="inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/6 px-8 py-4 text-[13px] font-medium tracking-[0.06em] uppercase text-white/80 transition-all hover:bg-white/14 hover:border-white/35 hover:text-white group"
+              >
+                Request Quality Documentation
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </a>
+            </div>
           </Reveal>
         </div>
       </section>

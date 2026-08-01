@@ -4,15 +4,8 @@ import { motion, AnimatePresence, useInView } from "framer-motion";
 import {
   Microscope,
   Dna,
-  ShieldAlert,
-  Flame,
   Activity,
-  Brain,
   Globe,
-  Leaf,
-  Sparkles,
-  ArrowRight,
-  BookOpen,
   Beaker,
 } from "lucide-react";
 
@@ -52,7 +45,7 @@ export const Route = createFileRoute("/research")({
 function Reveal({
   children,
   delay = 0,
-  y = 28,
+  y = 24,
   className = "",
 }: {
   children: ReactNode;
@@ -67,7 +60,7 @@ function Reveal({
       ref={ref}
       initial={{ opacity: 0, y }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.95, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
@@ -75,42 +68,41 @@ function Reveal({
   );
 }
 
-// Timeline Steps data
 const TIMELINE_STEPS = [
   {
     phase: "01",
     title: "Molecular Discovery",
-    duration: "Month 1 - 6",
+    duration: "Month 1 – 6",
     icon: Microscope,
     summary: "Isolating high-potency bio-actives and botanical compounds.",
     details:
-      "Our research begins with searching for molecular compounds that exhibit therapeutic potential. We screen botanical extracts and synthetic molecules for their molecular stability, purity index, and capability to interface with human epidermal cells without inducing inflammatory feedback loop.",
+      "Our research begins with searching for molecular compounds that exhibit therapeutic potential. We screen botanical extracts and synthetic molecules for their molecular stability, purity index, and capability to interface with human epidermal cells without inducing inflammatory feedback loops.",
     metric: "10,000+ compounds screened annually",
   },
   {
     phase: "02",
     title: "Synergistic Compounding",
-    duration: "Month 7 - 12",
+    duration: "Month 7 – 12",
     icon: Beaker,
     summary: "Formulating active molecules in lipid-balanced networks.",
     details:
-      "Isolated actives are paired to examine synergistic potency. We utilize state-of-the-art laboratory equipment to create emulsions combining lipophilic and hydrophilic actives. Our focus is preserving molecules from oxidizing, ensuring stable performance in consumer containers.",
-    metric: "pH equilibrium window: 4.8 - 5.3",
+      "Isolated actives are paired to examine synergistic potency. We utilize state-of-the-art laboratory equipment to create emulsions combining lipophilic and hydrophilic actives. Our focus is preserving molecules from oxidising, ensuring stable performance in consumer containers.",
+    metric: "pH equilibrium window: 4.8 – 5.3",
   },
   {
     phase: "03",
     title: "Biocompatibility Assays",
-    duration: "Month 13 - 18",
+    duration: "Month 13 – 18",
     icon: Dna,
     summary: "Simulating epidermal absorption and cellular tolerance.",
     details:
-      "We run in vitro tests utilizing 3D reconstructed human epidermis models. We examine how deeply formulations penetrate the stratum corneum, whether they integrate within the lipid lamellae, and verify cellular safety indexes before moving to human participant validation.",
+      "We run in vitro tests utilising 3D reconstructed human epidermis models. We examine how deeply formulations penetrate the stratum corneum, whether they integrate within the lipid lamellae, and verify cellular safety indexes before moving to human participant validation.",
     metric: "99.8% cell viability threshold",
   },
   {
     phase: "04",
     title: "Clinical Trials & Peer Review",
-    duration: "Month 19 - 30",
+    duration: "Month 19 – 30",
     icon: Activity,
     summary: "Double-blind studies evaluating real-world safety and efficacy.",
     details:
@@ -129,80 +121,70 @@ const TIMELINE_STEPS = [
   },
 ];
 
-const FUTURE_PROJECTS = [
-  {
-    icon: Brain,
-    title: "Epigenetic Regulation",
-    desc: "Researching microRNA compounds and peptide sequences that actively target skin cellular aging markers, promoting cellular regeneration and structural protein repair from within.",
-  },
-  {
-    icon: Sparkles,
-    title: "Microbiome Bio-Balance",
-    desc: "Developing next-generation prebiotics and postbiotics to reinforce the skin's microbial ecosystem, mitigating inflammatory responses associated with acne and eczema.",
-  },
-  {
-    icon: Leaf,
-    title: "Eco-Sustainable Green Chemistry",
-    desc: "Pioneering green extraction techniques using non-toxic solvents and bio-fermentation methods to yield extremely pure active ingredients with zero environmental footprints.",
-  },
-  {
-    icon: BookOpen,
-    title: "AI formulation Optimizers",
-    desc: "Utilizing deep learning models to predict emulsion stability and cellular absorption profiles, slashing formulation lead times and discovering optimized ingredient pairings.",
-  },
-];
+
 
 function ResearchPage() {
   const [activeStep, setActiveStep] = useState(0);
 
   return (
-    <div className="bg-canvas text-ink min-h-screen pt-20 md:pt-24 overflow-x-hidden">
-      {/* Hero Header */}
-      <section className="relative pt-32 pb-20 px-6 md:px-10">
+    <div className="bg-[#FAFAF8] text-[#0B1629] min-h-screen pt-20 md:pt-24 overflow-x-hidden">
+
+      {/* ─── Hero ─── */}
+      <section className="relative pt-28 sm:pt-40 md:pt-52 pb-16 md:pb-24 px-6 md:px-10">
         <div className="mx-auto max-w-[1400px]">
           <Reveal>
-            <p className="eyebrow mb-6">Science Center</p>
+            <p className="eyebrow mb-5">Science Center</p>
           </Reveal>
-          <Reveal delay={0.05}>
-            <h1 className="font-display text-5xl md:text-7xl lg:text-8xl text-ink leading-[1.05]">
-              Evidence Over Promise.
+          <Reveal delay={0.06}>
+            <h1
+              className="font-display font-light text-[#0B1629] leading-[1.05] text-balance max-w-5xl"
+              style={{ fontSize: "clamp(2.75rem, 6.5vw, 6rem)" }}
+            >
+              Evidence over promise.
               <br />
-              <span className="italic text-brand">Science In Every Drop.</span>
+              <em className="italic text-[#2B5BA8]" style={{ fontWeight: 300 }}>
+                Science in every drop.
+              </em>
             </h1>
           </Reveal>
-          <Reveal delay={0.1}>
-            <p className="mt-8 text-ink-soft max-w-2xl leading-relaxed text-sm md:text-base">
+          <Reveal delay={0.14}>
+            <p className="mt-8 text-[#445571] max-w-2xl leading-[1.85] text-[15.5px] font-light">
               At COSDVL, we reject marketing gimmicks. Our research lab operates on a strict
-              scientific creed: synthesizing pharmaceutical-grade active molecules that are
+              scientific creed: synthesising pharmaceutical-grade active molecules that are
               clinically proven to restore, defend, and enlighten the skin.
             </p>
           </Reveal>
         </div>
       </section>
 
-      {/* Editorial Philosophy Section */}
-      <section className="py-24 px-6 md:px-10 bg-white border-y border-line">
-        <div className="mx-auto max-w-[1400px] grid md:grid-cols-12 gap-12 items-center">
+      {/* ─── Philosophy Section ─── */}
+      <section className="py-20 px-6 md:px-10 bg-white border-y border-[#E4E4E0]/50">
+        <div className="mx-auto max-w-[1400px] grid md:grid-cols-12 gap-14 items-start">
           <div className="md:col-span-5">
             <Reveal>
-              <h2 className="font-display text-4xl md:text-5xl text-ink leading-tight">
+              <h2
+                className="font-display font-light text-[#0B1629] leading-[1.06]"
+                style={{ fontSize: "clamp(1.75rem, 3vw, 2.5rem)" }}
+              >
                 Our Molecular Philosophy
               </h2>
-              <p className="mt-6 text-brand italic font-display text-lg md:text-xl">
-                "The skin is a complex, responsive biological canvas. We do not cover it; we study
-                its chemistry, offering biological building blocks it recognizes."
-              </p>
+              <blockquote className="mt-8 border-l-2 border-[#2B5BA8]/30 pl-6">
+                <p className="pull-quote text-[1.05rem] text-[#445571]">
+                  "The skin is a complex, responsive biological canvas. We do not cover it;
+                  we study its chemistry, offering biological building blocks it recognises."
+                </p>
+              </blockquote>
             </Reveal>
           </div>
-          <div className="md:col-span-7 md:pl-10 space-y-6 text-ink-soft text-sm md:text-base leading-relaxed">
+          <div className="md:col-span-7 md:pl-10 space-y-5 text-[#445571] text-[15px] leading-[1.9] font-light">
             <Reveal delay={0.1}>
               <p>
                 Our laboratory is focused on biomimetic chemistry. By formulating with ingredients
-                that copy the skin's natural cellular constituents—such as ceramides, cholesterol,
-                and essential fatty acids—we achieve optimal absorption levels without disrupting
+                that copy the skin's natural cellular constituents — such as ceramides, cholesterol,
+                and essential fatty acids — we achieve optimal absorption levels without disrupting
                 the delicate stratum corneum barrier.
               </p>
-              <p className="mt-4">
+              <p className="mt-5">
                 We believe that pH stability is critical. While high-acid active peels show quick
                 surface peeling, they often destroy the skin's acid mantle, inviting environmental
                 micro-irritations. COSDVL designs formulas that deliver results gradually,
@@ -213,111 +195,130 @@ function ResearchPage() {
         </div>
       </section>
 
-      {/* R&D Innovation Timeline */}
-      <section className="py-32 px-6 md:px-10 bg-canvas">
+      {/* ─── R&D Innovation Timeline ─── */}
+      <section className="py-28 md:py-44 px-6 md:px-10 bg-[#FAFAF8]">
         <div className="mx-auto max-w-[1400px]">
           <Reveal>
-            <p className="eyebrow mb-6">Our Workflow</p>
-            <h2 className="font-display text-3xl md:text-5xl text-ink mb-16">
+            <p className="eyebrow-brand mb-5">Research Workflow</p>
+            <h2
+              className="font-display font-light text-[#0B1629] mb-16"
+              style={{ fontSize: "clamp(2rem, 4vw, 3.25rem)" }}
+            >
               The Path of Innovation
             </h2>
           </Reveal>
 
-          {/* Grid Layout for Timeline */}
-          <div className="grid lg:grid-cols-12 gap-12 items-start">
+          <div className="grid lg:grid-cols-12 gap-10 items-start">
             {/* Timeline Tabs */}
-            <div className="lg:col-span-5 space-y-3">
+            <div className="lg:col-span-5 space-y-2">
               {TIMELINE_STEPS.map((step, idx) => {
-                const Icon = step.icon;
                 const isSelected = activeStep === idx;
                 return (
                   <Reveal key={step.phase} delay={idx * 0.05}>
                     <button
                       onClick={() => setActiveStep(idx)}
-                      className={`w-full flex items-center gap-6 p-6 rounded-sm text-left border transition-all duration-300 ${
+                      className={`w-full flex items-center gap-5 p-5 text-left border transition-all duration-300 ${
                         isSelected
-                          ? "bg-white border-brand shadow-[0_8px_30px_rgba(0,0,0,0.04)]"
-                          : "border-line bg-transparent hover:border-ink-soft"
+                          ? "bg-white border-[#2B5BA8]/30 shadow-[var(--shadow-sm)]"
+                          : "border-[#E4E4E0]/60 bg-transparent hover:border-[#0B1629]/20 hover:bg-white/50"
                       }`}
                     >
+                      {/* Phase number */}
                       <span
-                        className={`font-mono text-xs font-semibold ${
-                          isSelected ? "text-brand" : "text-ink-soft"
+                        className={`font-mono text-[11px] font-bold flex-shrink-0 ${
+                          isSelected ? "text-[#2B5BA8]" : "text-[#445571]/40"
                         }`}
                       >
                         {step.phase}
                       </span>
-                      <div className="h-10 w-10 rounded-full bg-neutral-100 flex items-center justify-center text-ink flex-shrink-0">
-                        <Icon
-                          className={`h-5 w-5 ${isSelected ? "text-brand" : "text-ink-soft"}`}
-                        />
-                      </div>
                       <div>
-                        <h4 className="font-semibold text-xs uppercase tracking-wider text-ink">
+                        <h4 className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-[#0B1629]">
                           {step.title}
                         </h4>
-                        <p className="text-[11px] text-ink-soft mt-0.5">{step.duration}</p>
+                        <p className="text-[11px] text-[#445571]/60 mt-0.5 font-light">{step.duration}</p>
                       </div>
+                      {/* Active indicator */}
+                      {isSelected && (
+                        <div className="ml-auto flex-shrink-0 h-1.5 w-1.5 rounded-full bg-[#2B5BA8]" />
+                      )}
                     </button>
                   </Reveal>
                 );
               })}
             </div>
 
-            {/* Timeline Detail Content */}
-            <div className="lg:col-span-7 bg-white border border-line p-8 md:p-12 rounded-sm shadow-[0_10px_40px_rgba(0,0,0,0.02)] min-h-[420px] flex flex-col justify-between">
+            {/* Detail Panel */}
+            <div className="lg:col-span-7 bg-white border border-[#E4E4E0]/60 p-8 md:p-12 min-h-[420px] flex flex-col justify-between shadow-[var(--shadow-sm)]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeStep}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ duration: 0.4 }}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <span className="text-[10px] tracking-[0.25em] font-semibold uppercase text-brand">
-                    Phase {TIMELINE_STEPS[activeStep].phase} //{" "}
-                    {TIMELINE_STEPS[activeStep].duration}
+                  {/* Phase label */}
+                  <span className="text-[10px] tracking-[0.25em] font-bold uppercase text-[#2B5BA8]">
+                    Phase {TIMELINE_STEPS[activeStep].phase} · {TIMELINE_STEPS[activeStep].duration}
                   </span>
-                  <h3 className="font-display text-2xl md:text-3xl text-ink mt-3 mb-6">
+                  <h3
+                    className="font-display font-medium text-[#0B1629] mt-3 mb-6 leading-snug"
+                    style={{ fontSize: "clamp(1.5rem, 2.5vw, 2rem)" }}
+                  >
                     {TIMELINE_STEPS[activeStep].title}
                   </h3>
-                  <p className="text-ink-soft text-sm leading-relaxed mb-8">
+                  <p className="text-[#445571] text-[14.5px] leading-[1.9] mb-8 font-light">
                     {TIMELINE_STEPS[activeStep].details}
                   </p>
 
-                  <div className="bg-canvas border border-line p-5 rounded-sm flex items-center justify-between gap-4">
+                  {/* Metric callout */}
+                  <div className="bg-[#FAFAF8] border border-[#E4E4E0]/60 p-5 flex items-center justify-between gap-4">
                     <div>
-                      <span className="text-[10px] uppercase text-ink-soft tracking-wider block">
+                      <span className="text-[9.5px] uppercase text-[#445571]/50 tracking-[0.18em] font-semibold block mb-1">
                         Key Metric
                       </span>
-                      <span className="font-display font-medium text-ink text-sm md:text-base">
+                      <span
+                        className="font-display font-medium text-[#0B1629]"
+                        style={{ fontSize: "1.125rem" }}
+                      >
                         {TIMELINE_STEPS[activeStep].metric}
                       </span>
-                    </div>
-                    <div className="bg-brand/10 p-3 rounded-full text-brand">
-                      {(() => {
-                        const Icon = TIMELINE_STEPS[activeStep].icon;
-                        return <Icon className="h-5 w-5" />;
-                      })()}
                     </div>
                   </div>
                 </motion.div>
               </AnimatePresence>
+
+              {/* Step navigation */}
+              <div className="mt-8 flex items-center gap-2">
+                {TIMELINE_STEPS.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActiveStep(i)}
+                    className={`h-1 transition-all duration-300 ${
+                      i === activeStep ? "w-8 bg-[#2B5BA8]" : "w-4 bg-[#E4E4E0] hover:bg-[#0B1629]/20"
+                    }`}
+                    aria-label={`Go to step ${i + 1}`}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Chemistry & Synergy Details */}
-      <section className="py-24 px-6 md:px-10 bg-white">
-        <div className="mx-auto max-w-[1400px] grid lg:grid-cols-2 gap-16 items-center">
+      {/* ─── Formulation Manifesto ─── */}
+      <section className="py-24 px-6 md:px-10 bg-white border-y border-[#E4E4E0]/50">
+        <div className="mx-auto max-w-[1400px] grid lg:grid-cols-2 gap-16 items-start">
           <div>
             <Reveal>
-              <p className="eyebrow mb-6">Advanced Formulation</p>
-              <h2 className="font-display text-4xl md:text-5xl text-ink mb-8 leading-tight">
+              <p className="eyebrow mb-5">Advanced Formulation</p>
+              <h2
+                className="font-display font-light text-[#0B1629] mb-8 leading-[1.06]"
+                style={{ fontSize: "clamp(1.875rem, 3.5vw, 3rem)" }}
+              >
                 Achieving Lamellar Phase Biocompatibility
               </h2>
-              <div className="space-y-6 text-ink-soft text-sm md:text-base leading-relaxed">
+              <div className="space-y-5 text-[#445571] text-[14.5px] leading-[1.9] font-light">
                 <p>
                   Most conventional creams contain unordered spherical lipid droplets suspended in
                   water. These formulas tend to rest superficially on top of the skin, offering only
@@ -327,25 +328,20 @@ function ResearchPage() {
                   COSDVL formulations are built on a lamellar structure that mimics the lipid matrix
                   of human skin. By aligning ceramides, cholesterol, and fatty acids into
                   microscopic sheet-like layers, we create a carrier network that naturally
-                  integrates with the intercellular space of the stratum corneum, locking in
-                  moisture and accelerating cellular repair.
+                  integrates with the intercellular space of the stratum corneum.
                 </p>
               </div>
             </Reveal>
           </div>
-          <div className="relative border border-line p-8 md:p-12 rounded-sm bg-canvas overflow-hidden">
-            {/* Background design grids */}
-            <div className="absolute right-0 top-0 h-40 w-40 opacity-5 pointer-events-none">
-              <svg viewBox="0 0 100 100" className="h-full w-full stroke-current text-ink">
-                <circle cx="50" cy="50" r="40" fill="none" strokeWidth="1" />
-                <line x1="10" y1="50" x2="90" y2="50" />
-                <line x1="50" y1="10" x2="50" y2="90" />
-              </svg>
-            </div>
-
+          <div className="bg-[#FAFAF8] border border-[#E4E4E0]/60 p-8 md:p-10">
             <Reveal delay={0.1}>
-              <h3 className="font-display text-xl text-ink mb-6">Our Formulation Manifesto</h3>
-              <ul className="space-y-6">
+              <h3
+                className="font-display font-medium text-[#0B1629] mb-8"
+                style={{ fontSize: "1.375rem" }}
+              >
+                Our Formulation Manifesto
+              </h3>
+              <ul className="space-y-7">
                 {[
                   {
                     t: "Biomimetic Actives Only",
@@ -353,22 +349,22 @@ function ResearchPage() {
                   },
                   {
                     t: "Synergistic Concentration",
-                    c: "Actives are incorporated at peer-reviewed therapeutic strengths—not too low to be useless, and not too high to trigger irritation.",
+                    c: "Actives are incorporated at peer-reviewed therapeutic strengths — not too low to be useless, and not too high to trigger irritation.",
                   },
                   {
                     t: "Sustained Release Delivery",
-                    c: "Utilizing lipid-encapsulation techniques to deliver active molecules slowly over 12 to 24 hours, preventing dermal overload.",
+                    c: "Utilising lipid-encapsulation techniques to deliver active molecules slowly over 12 to 24 hours, preventing dermal overload.",
                   },
                 ].map((item, idx) => (
-                  <li key={idx} className="flex gap-4">
-                    <span className="font-mono text-xs text-brand font-semibold pt-1">
+                  <li key={idx} className="flex gap-5 border-t border-[#E4E4E0]/60 pt-7 first:border-0 first:pt-0">
+                    <span className="font-mono text-[11px] text-[#2B5BA8] font-bold flex-shrink-0 mt-0.5">
                       0{idx + 1}
                     </span>
                     <div>
-                      <h4 className="font-semibold text-xs uppercase tracking-wider text-ink">
+                      <h4 className="text-[12.5px] font-semibold uppercase tracking-[0.07em] text-[#0B1629] mb-2">
                         {item.t}
                       </h4>
-                      <p className="text-[12px] text-ink-soft mt-1 leading-relaxed">{item.c}</p>
+                      <p className="text-[13.5px] text-[#445571] leading-[1.85] font-light">{item.c}</p>
                     </div>
                   </li>
                 ))}
@@ -378,44 +374,7 @@ function ResearchPage() {
         </div>
       </section>
 
-      {/* Future Initiatives Grid */}
-      <section className="py-32 px-6 md:px-10 bg-canvas border-t border-line">
-        <div className="mx-auto max-w-[1400px]">
-          <Reveal>
-            <div className="max-w-3xl mb-20">
-              <p className="eyebrow mb-6">Looking Ahead</p>
-              <h2 className="font-display text-4xl md:text-6xl text-ink leading-tight">
-                Future Research Initiatives
-              </h2>
-              <p className="text-ink-soft text-sm md:text-base mt-4 leading-relaxed">
-                Innovation never rests. Our researchers are currently investigating these pioneering
-                frontiers of dermatology to solve next-decade skin health challenges.
-              </p>
-            </div>
-          </Reveal>
 
-          <div className="grid gap-6 md:gap-8 md:grid-cols-2">
-            {FUTURE_PROJECTS.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <Reveal key={item.title} delay={idx * 0.05}>
-                  <div className="bg-white border border-line p-8 rounded-sm hover:border-brand transition-colors duration-300 h-full flex flex-col justify-between group">
-                    <div>
-                      <div className="h-12 w-12 rounded-full bg-canvas flex items-center justify-center text-brand mb-6 transition-transform duration-500 group-hover:-translate-y-1">
-                        <Icon className="h-5 w-5" strokeWidth={1.5} />
-                      </div>
-                      <h3 className="font-display text-xl md:text-2xl text-ink mb-4">
-                        {item.title}
-                      </h3>
-                      <p className="text-ink-soft text-xs leading-relaxed">{item.desc}</p>
-                    </div>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

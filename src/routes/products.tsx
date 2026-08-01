@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useRef, type ReactNode } from "react";
 import { motion, useInView } from "framer-motion";
-import { ArrowRight, Search, Mail, ShieldCheck } from "lucide-react";
+import { ArrowRight, Search, ShieldCheck } from "lucide-react";
 import {
   CATEGORIES,
   PRODUCTS,
@@ -47,7 +47,7 @@ export const Route = createFileRoute("/products")({
 function Reveal({
   children,
   delay = 0,
-  y = 28,
+  y = 24,
   className = "",
 }: {
   children: ReactNode;
@@ -62,7 +62,7 @@ function Reveal({
       ref={ref}
       initial={{ opacity: 0, y }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
@@ -70,40 +70,91 @@ function Reveal({
   );
 }
 
-/**
- * Product Image component with strict 1-to-1 image mapping and COSDVL logo mock placeholder.
- */
 function ProductImage({ product }: { product: ProductItem }) {
   const [imageError, setImageError] = useState(false);
   const hasExplicitImage = Boolean(product.image && product.image.trim() !== "");
 
   if (!hasExplicitImage || imageError) {
     return (
-      <div className="relative h-full w-full flex flex-col items-center justify-center p-6 bg-slate-100/70 border-b border-slate-100 select-none">
-        <div className="flex flex-col items-center justify-center text-center">
-          <img
-            src="/COSDVL LOGO.png"
-            alt="COSDVL Pharmaceuticals"
-            className="max-h-16 w-auto object-contain opacity-70 transition-transform duration-500 group-hover:scale-105"
-          />
-          <span className="mt-3 text-[10px] font-semibold uppercase tracking-widest text-slate-400">
-            cosdvl logo image in mock manner
-          </span>
-        </div>
+      <div className="relative h-full w-full flex flex-col items-center justify-center p-6 bg-[#F4F4F1] select-none">
+        <img
+          src="/COSDVL%20LOGO.png"
+          alt="COSDVL Pharmaceuticals"
+          className="max-h-14 w-auto object-contain opacity-25 transition-transform duration-500 group-hover:scale-105"
+        />
+        <span className="mt-3 text-[9.5px] font-semibold uppercase tracking-widest text-[#0B1629]/30">
+          {product.category}
+        </span>
       </div>
     );
   }
 
   return (
-    <div className="relative h-full w-full flex items-center justify-center p-6 bg-gradient-to-b from-slate-50/50 to-white">
+    <div className="relative h-full w-full flex items-center justify-center p-6 bg-gradient-to-b from-[#FAFAF8] to-white overflow-hidden">
       <img
         src={product.image}
         alt={product.name}
         loading="lazy"
         onError={() => setImageError(true)}
-        className="max-h-full max-w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+        className="max-h-full max-w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.06]"
       />
     </div>
+  );
+}
+
+function ProductCard({ product, index }: { product: ProductItem; index: number }) {
+  const inquiryMailto = createInquiryMailto(product.name);
+
+  return (
+    <Reveal delay={(index % 4) * 0.07}>
+      <div className="group relative flex flex-col h-full bg-white border border-[#E4E4E0]/80 overflow-hidden transition-all duration-500 ease-out hover:-translate-y-2 hover:shadow-[var(--shadow-xl)] hover:border-[#E4E4E0]">
+        {/* Image Container */}
+        <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#E4E4E0]/60 flex items-center justify-center">
+          <ProductImage product={product} />
+
+          {/* Hover overlay with quick inquiry */}
+          <div className="absolute inset-0 bg-[#0B1629]/0 group-hover:bg-[#0B1629]/6 transition-colors duration-400" />
+        </div>
+
+        {/* Content */}
+        <div className="flex flex-col justify-between flex-1 p-6">
+          <div>
+            {/* Category */}
+            <span className="inline-block text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#2B5BA8] mb-3">
+              {product.category}
+            </span>
+
+            {/* Name */}
+            <h3
+              className="font-display font-medium text-[#0B1629] leading-snug transition-colors duration-200 group-hover:text-[#2B5BA8]"
+              style={{ fontSize: "clamp(1.25rem, 2vw, 1.5rem)" }}
+            >
+              {product.name}
+            </h3>
+
+            {/* Subtitle */}
+            <p className="mt-2 text-[13px] text-[#445571] font-light leading-relaxed">
+              {product.subtitle}
+            </p>
+          </div>
+
+          {/* CTA — slides up from bottom on hover */}
+          <div className="mt-6 pt-5 border-t border-[#E4E4E0]/60 flex items-center justify-between">
+            <a
+              href={inquiryMailto}
+              className="inline-flex items-center gap-2 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[#0B1629] hover:text-[#2B5BA8] transition-colors group/btn"
+            >
+              Inquire Now
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:translate-x-1" />
+            </a>
+            {/* Category accent dot */}
+            <div className="h-6 w-6 rounded-full border border-[#E4E4E0] flex items-center justify-center">
+              <div className="h-1.5 w-1.5 rounded-full bg-[#2B5BA8]" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </Reveal>
   );
 }
 
@@ -127,23 +178,24 @@ function ProductsPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-[#0F172A] selection:text-white pt-24 md:pt-32">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-white via-slate-50/80 to-[#F8FAFC] pt-16 md:pt-28 pb-16 md:pb-20 px-6 md:px-10 border-b border-slate-200/60">
-        {/* Abstract Molecular Background Pattern */}
-        <div className="pointer-events-none absolute inset-0 opacity-[0.035]">
+    <div className="min-h-screen bg-[#FAFAF8] text-[#0B1629] antialiased pt-24 md:pt-32">
+
+      {/* ─── Hero ─── */}
+      <section className="relative overflow-hidden bg-white pt-16 md:pt-28 pb-14 md:pb-18 px-6 md:px-10 border-b border-[#E4E4E0]/60">
+        {/* Molecular dot pattern */}
+        <div className="pointer-events-none absolute inset-0 opacity-[0.03]">
           <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <pattern id="molecular-pattern" width="60" height="60" patternUnits="userSpaceOnUse">
-                <circle cx="30" cy="30" r="2" fill="#0F172A" />
-                <circle cx="10" cy="10" r="1.5" fill="#0F172A" />
-                <circle cx="50" cy="10" r="1.5" fill="#0F172A" />
-                <circle cx="10" cy="50" r="1.5" fill="#0F172A" />
-                <circle cx="50" cy="50" r="1.5" fill="#0F172A" />
-                <line x1="10" y1="10" x2="30" y2="30" stroke="#0F172A" strokeWidth="0.5" />
-                <line x1="50" y1="10" x2="30" y2="30" stroke="#0F172A" strokeWidth="0.5" />
-                <line x1="10" y1="50" x2="30" y2="30" stroke="#0F172A" strokeWidth="0.5" />
-                <line x1="50" y1="50" x2="30" y2="30" stroke="#0F172A" strokeWidth="0.5" />
+              <pattern id="molecular-pattern" width="64" height="64" patternUnits="userSpaceOnUse">
+                <circle cx="32" cy="32" r="2" fill="#0B1629" />
+                <circle cx="8" cy="8" r="1.5" fill="#0B1629" />
+                <circle cx="56" cy="8" r="1.5" fill="#0B1629" />
+                <circle cx="8" cy="56" r="1.5" fill="#0B1629" />
+                <circle cx="56" cy="56" r="1.5" fill="#0B1629" />
+                <line x1="8" y1="8" x2="32" y2="32" stroke="#0B1629" strokeWidth="0.4" />
+                <line x1="56" y1="8" x2="32" y2="32" stroke="#0B1629" strokeWidth="0.4" />
+                <line x1="8" y1="56" x2="32" y2="32" stroke="#0B1629" strokeWidth="0.4" />
+                <line x1="56" y1="56" x2="32" y2="32" stroke="#0B1629" strokeWidth="0.4" />
               </pattern>
             </defs>
             <rect width="100%" height="100%" fill="url(#molecular-pattern)" />
@@ -152,42 +204,44 @@ function ProductsPage() {
 
         <div className="relative z-10 mx-auto max-w-[1400px]">
           <Reveal>
-            <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 shadow-sm mb-6">
-              <ShieldCheck className="h-4 w-4 text-[#0F172A]" />
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#0F172A]">
-                Dermatological Portfolio
-              </span>
-            </div>
+            <p className="eyebrow-brand mb-5">Therapeutic Portfolio</p>
           </Reveal>
-
-          <Reveal delay={0.05}>
-            <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl text-[#0F172A] tracking-tight leading-[1.08] max-w-4xl text-balance">
-              Our Product Portfolio
+          <Reveal delay={0.06}>
+            <h1
+              className="font-display font-light text-[#0B1629] tracking-tight leading-[1.06] max-w-4xl text-balance"
+              style={{ fontSize: "clamp(2.25rem, 5.5vw, 4.75rem)" }}
+            >
+              Our Product Based Formulation
+              {selectedCategory !== "all" && (
+                <span className="italic text-[#445571]">
+                  {" "}in {CATEGORIES.find(c => c.id === selectedCategory)?.name ?? selectedCategory}
+                </span>
+              )}
             </h1>
           </Reveal>
-
           <Reveal delay={0.1}>
-            <p className="mt-6 text-base sm:text-lg md:text-xl text-slate-600 font-normal max-w-3xl leading-relaxed">
-              Explore our scientifically formulated dermatology and pharmaceutical products developed with quality, safety and efficacy in mind.
+            <p className="mt-5 text-[15.5px] text-[#445571] font-light max-w-2xl leading-[1.8]">
+              Scientifically formulated dermatology and pharmaceutical products developed with
+              quality, safety, and clinical efficacy as first principles.
             </p>
           </Reveal>
 
           {/* Search Bar */}
-          <Reveal delay={0.15}>
-            <div className="mt-10 max-w-lg">
+          <Reveal delay={0.14}>
+            <div className="mt-10 max-w-md">
               <div className="relative flex items-center">
-                <Search className="absolute left-4 h-5 w-5 text-slate-400 pointer-events-none" />
+                <Search className="absolute left-4 h-4 w-4 text-[#445571]/50 pointer-events-none" />
                 <input
                   type="text"
-                  placeholder="Search products by name or formulation..."
+                  placeholder="Search by name, ingredient or category…"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3.5 rounded-full bg-white border border-slate-300 text-sm text-[#0F172A] placeholder-slate-400 shadow-sm transition-all duration-300 focus:outline-none focus:border-[#0F172A] focus:ring-2 focus:ring-[#0F172A]/10"
+                  className="w-full pl-11 pr-4 py-3.5 rounded-full bg-[#FAFAF8] border border-[#E4E4E0] text-[13.5px] text-[#0B1629] placeholder-[#445571]/45 shadow-[var(--shadow-xs)] transition-all duration-300 focus:outline-none focus:border-[#0B1629] focus:ring-2 focus:ring-[#0B1629]/8 font-light"
                 />
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery("")}
-                    className="absolute right-4 text-xs font-medium text-slate-400 hover:text-slate-700"
+                    className="absolute right-4 text-[11.5px] font-medium text-[#445571]/50 hover:text-[#0B1629] transition-colors"
                   >
                     Clear
                   </button>
@@ -198,9 +252,9 @@ function ProductsPage() {
         </div>
       </section>
 
-      {/* Category Filter Pills (Sticky) */}
-      <section className="sticky top-[76px] lg:top-[96px] z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 py-4 px-6 md:px-10 transition-all">
-        <div className="mx-auto max-w-[1400px] flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+      {/* ─── Category Filter (Sticky) ─── */}
+      <section className="sticky top-[64px] lg:top-[72px] z-30 bg-white/95 backdrop-blur-xl border-b border-[#E4E4E0]/60 py-4 px-6 md:px-10 transition-all shadow-[var(--shadow-xs)]">
+        <div className="mx-auto max-w-[1400px] flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
           {CATEGORIES.map((cat) => {
             const isSelected =
               selectedCategory.toLowerCase() === cat.id.toLowerCase() ||
@@ -210,10 +264,10 @@ function ProductsPage() {
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-5 py-2.5 rounded-full text-xs font-medium tracking-wide whitespace-nowrap transition-all duration-300 ${
+                className={`px-4 py-2 rounded-full text-[12px] font-medium tracking-[0.04em] whitespace-nowrap transition-all duration-300 flex-shrink-0 ${
                   isSelected
-                    ? "bg-[#0F172A] text-white shadow-md shadow-[#0F172A]/10 scale-[1.02]"
-                    : "bg-[#F8FAFC] text-slate-600 hover:bg-slate-200/70 hover:text-[#0F172A] border border-slate-200/60"
+                    ? "bg-[#0B1629] text-white shadow-[var(--shadow-sm)]"
+                    : "bg-[#FAFAF8] text-[#445571] hover:bg-[#E4E4E0]/60 hover:text-[#0B1629] border border-[#E4E4E0]"
                 }`}
               >
                 {cat.name}
@@ -223,103 +277,71 @@ function ProductsPage() {
         </div>
       </section>
 
-      {/* Product Catalogue Grid */}
-      <section className="py-16 md:py-24 px-6 md:px-10 bg-[#F8FAFC]">
+      {/* ─── Product Grid ─── */}
+      <section className="py-14 md:py-20 px-6 md:px-10 bg-[#FAFAF8]">
         <div className="mx-auto max-w-[1400px]">
           {filteredProducts.length === 0 ? (
-            <div className="py-24 text-center rounded-[18px] bg-white border border-slate-200 p-12 max-w-xl mx-auto shadow-sm">
-              <h3 className="font-display text-2xl text-[#0F172A]">No products found</h3>
-              <p className="mt-2 text-sm text-slate-500">
-                We couldn't find any products matching "{searchQuery}". Try searching for another term or select a category above.
+            <div className="py-24 text-center bg-white border border-[#E4E4E0] p-12 max-w-xl mx-auto">
+              <h3
+                className="font-display font-light text-[#0B1629] mb-3"
+                style={{ fontSize: "1.75rem" }}
+              >
+                No formulations found
+              </h3>
+              <p className="text-[13.5px] text-[#445571] font-light leading-relaxed">
+                We couldn't find any products matching "{searchQuery}". Try a different search term or select a category above.
               </p>
               <button
-                onClick={() => {
-                  setSelectedCategory("all");
-                  setSearchQuery("");
-                }}
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#0F172A] px-6 py-3 text-xs font-medium text-white hover:bg-slate-800 transition"
+                onClick={() => { setSelectedCategory("all"); setSearchQuery(""); }}
+                className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#0B1629] px-6 py-3 text-[12.5px] font-medium uppercase tracking-[0.06em] text-white hover:bg-[#2B5BA8] transition-colors"
               >
                 Reset Filters
               </button>
             </div>
           ) : (
-            <div className="grid gap-6 sm:gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {filteredProducts.map((product, idx) => {
-                const inquiryMailto = createInquiryMailto(product.name);
-
-                return (
-                  <Reveal key={product.id} delay={(idx % 3) * 0.06}>
-                    <div className="group relative flex flex-col h-full rounded-[18px] bg-white border border-slate-200/80 shadow-[0_4px_20px_rgba(15,23,42,0.04)] overflow-hidden transition-all duration-500 ease-out hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(15,23,42,0.09)]">
-                      {/* Image Container (~65% height of card) */}
-                      <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-slate-100 flex items-center justify-center">
-                        <ProductImage product={product} />
-                      </div>
-
-                      {/* Content Area */}
-                      <div className="flex flex-col justify-between flex-1 p-6 md:p-8">
-                        <div>
-                          {/* Category Badge */}
-                          <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-[#0F172A]/70 bg-slate-100 px-3 py-1 rounded-full mb-3">
-                            {product.category}
-                          </span>
-
-                          {/* Product Title */}
-                          <h3 className="font-display text-2xl text-[#0F172A] leading-snug group-hover:text-slate-700 transition-colors">
-                            {product.name}
-                          </h3>
-
-                          {/* Short Subtitle Only */}
-                          <p className="mt-1 text-sm text-slate-500 font-medium leading-relaxed">
-                            {product.subtitle}
-                          </p>
-                        </div>
-
-                        {/* Inquire Now Button */}
-                        <div className="mt-8 pt-4 border-t border-slate-100">
-                          <a
-                            href={inquiryMailto}
-                            className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F172A] hover:text-slate-600 transition-colors group/btn"
-                          >
-                            Inquire Now
-                            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5 text-[#0F172A]" />
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-                  </Reveal>
-                );
-              })}
+            <div className="grid gap-5 sm:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {filteredProducts.map((product, idx) => (
+                <ProductCard key={product.id} product={product} index={idx} />
+              ))}
             </div>
           )}
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 md:py-28 px-6 md:px-10 bg-white border-t border-slate-200/80">
+      {/* ─── CTA ─── */}
+      <section className="py-20 md:py-28 px-6 md:px-10 bg-white border-t border-[#E4E4E0]/60">
         <div className="mx-auto max-w-3xl text-center">
           <Reveal>
-            <div className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-slate-100 text-[#0F172A] mb-6">
-              <Mail className="h-5 w-5" />
-            </div>
+            <p className="eyebrow mb-6">Medical Inquiries</p>
           </Reveal>
-          <Reveal delay={0.05}>
-            <h2 className="font-display text-3xl md:text-5xl text-[#0F172A] tracking-tight leading-tight text-balance">
-              Need more information about our products?
+          <Reveal delay={0.06}>
+            <h2
+              className="font-display font-light text-[#0B1629] tracking-tight leading-[1.06] text-balance"
+              style={{ fontSize: "clamp(1.875rem, 4vw, 3rem)" }}
+            >
+              Need detailed formulation data, bulk pricing, or distribution terms?
             </h2>
           </Reveal>
-          <Reveal delay={0.1}>
-            <p className="mt-4 text-base md:text-lg text-slate-600 font-normal leading-relaxed">
-              Our team will assist you with product details, bulk orders, and distribution inquiries.
+          <Reveal delay={0.12}>
+            <p className="mt-4 text-[15px] text-[#445571] font-light leading-relaxed max-w-xl mx-auto">
+              Our medical affairs team provides comprehensive product information,
+              clinical documentation, and distributor support.
             </p>
           </Reveal>
-          <Reveal delay={0.15}>
-            <div className="mt-8">
+          <Reveal delay={0.18}>
+            <div className="mt-10 flex flex-wrap justify-center gap-4">
               <a
                 href="mailto:cosdvlpharmaceutical@gmail.com?subject=Medical%20Team%20Inquiry"
-                className="inline-flex items-center gap-3 rounded-full bg-[#0F172A] px-8 py-4 text-sm font-semibold text-white shadow-lg shadow-[#0F172A]/10 transition-all duration-300 hover:bg-slate-800 hover:shadow-xl hover:scale-[1.02]"
+                className="inline-flex items-center gap-3 rounded-full bg-[#0B1629] px-8 py-4 text-[13px] font-semibold uppercase tracking-[0.06em] text-white shadow-[var(--shadow-md)] transition-all duration-300 hover:bg-[#2B5BA8] hover:shadow-[var(--shadow-brand)] hover:-translate-y-0.5 group"
               >
                 Contact Medical Team
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </a>
+              <a
+                href="/partner"
+                className="inline-flex items-center gap-3 rounded-full border border-[#0B1629] px-8 py-4 text-[13px] font-semibold uppercase tracking-[0.06em] text-[#0B1629] transition-all duration-300 hover:bg-[#0B1629] hover:text-white"
+              >
+                Partner With Us
               </a>
             </div>
           </Reveal>

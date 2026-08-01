@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
                             http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
@@ -7,23 +8,35 @@
   <!-- Homepage -->
   <url>
     <loc>https://cosdvl.com/</loc>
-    <lastmod>2026-07-26</lastmod>
+    <lastmod>2026-08-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.00</priority>
+    <image:image>
+      <image:loc>https://cosdvl.com/COSDVL%20LOGO.png</image:loc>
+      <image:title>COSDVL Pharmaceuticals Pvt. Ltd.</image:title>
+    </image:image>
   </url>
 
   <!-- Products Catalog -->
   <url>
     <loc>https://cosdvl.com/products</loc>
-    <lastmod>2026-07-26</lastmod>
+    <lastmod>2026-08-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://cosdvl.com/Uv%20Touch%20Matte%20Sunscreen%20Gel.jpeg</image:loc>
+      <image:title>COSDVL Uv Touch Matte Sunscreen Gel SPF 50</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cosdvl.com/Cosgluta%203G%20Facewash%20Gel.png</image:loc>
+      <image:title>COSDVL Cosgluta 3G Facewash Gel</image:title>
+    </image:image>
   </url>
 
   <!-- About COSDVL -->
   <url>
     <loc>https://cosdvl.com/about</loc>
-    <lastmod>2026-07-26</lastmod>
+    <lastmod>2026-08-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -31,7 +44,7 @@
   <!-- Science & Innovation -->
   <url>
     <loc>https://cosdvl.com/science</loc>
-    <lastmod>2026-07-26</lastmod>
+    <lastmod>2026-08-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -39,7 +52,7 @@
   <!-- Quality Assurance & Standards -->
   <url>
     <loc>https://cosdvl.com/quality</loc>
-    <lastmod>2026-07-26</lastmod>
+    <lastmod>2026-08-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -47,7 +60,7 @@
   <!-- Clinical Research -->
   <url>
     <loc>https://cosdvl.com/research</loc>
-    <lastmod>2026-07-26</lastmod>
+    <lastmod>2026-08-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
@@ -55,7 +68,7 @@
   <!-- Contact Us & Headquarters -->
   <url>
     <loc>https://cosdvl.com/contact</loc>
-    <lastmod>2026-07-26</lastmod>
+    <lastmod>2026-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
@@ -63,7 +76,7 @@
   <!-- Medical & Clinician Support -->
   <url>
     <loc>https://cosdvl.com/support</loc>
-    <lastmod>2026-07-26</lastmod>
+    <lastmod>2026-08-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -71,7 +84,7 @@
   <!-- B2B Partner & Distribution -->
   <url>
     <loc>https://cosdvl.com/partner</loc>
-    <lastmod>2026-07-26</lastmod>
+    <lastmod>2026-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -79,7 +92,7 @@
   <!-- Careers -->
   <url>
     <loc>https://cosdvl.com/careers</loc>
-    <lastmod>2026-07-26</lastmod>
+    <lastmod>2026-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
