@@ -82,26 +82,6 @@ function Reveal({
   );
 }
 
-function Counter({ to, suffix = "", prefix = "" }: { to: number; suffix?: string; prefix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-  const [val, setVal] = useState(0);
-  useEffect(() => {
-    if (!inView) return;
-    const controls = animate(0, to, {
-      duration: 2.2,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (v) => setVal(Math.floor(v)),
-    });
-    return () => controls.stop();
-  }, [inView, to]);
-  return (
-    <span ref={ref}>
-      {prefix}{val >= 1000 ? `${Math.floor(val / 1000)}K` : val.toLocaleString()}{suffix}
-    </span>
-  );
-}
-
 const MOLECULES = [
   {
     icon: Microscope,
@@ -258,29 +238,6 @@ function SciencePage() {
               </p>
             </Reveal>
 
-            {/* Stats grid */}
-            <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-6 border-t border-white/8 pt-12">
-              {[
-                { n: 5, suffix: "+", label: "Years Innovation" },
-                { n: 50, suffix: "+", label: "Formulations" },
-                { n: 1000, suffix: "+", label: "Doctors Trust" },
-                { n: 100000, suffix: "", label: "Lives Impacted", display: "100K+" },
-              ].map((s, i) => (
-                <Reveal key={s.label} delay={0.2 + i * 0.06}>
-                  <div>
-                    <p
-                      className="font-display font-light text-white leading-none"
-                      style={{ fontSize: "clamp(2rem, 3.5vw, 2.75rem)" }}
-                    >
-                      {s.display ? s.display : <Counter to={s.n} suffix={s.suffix} />}
-                    </p>
-                    <p className="mt-3 text-[10px] tracking-[0.2em] uppercase text-white/40 font-medium">
-                      {s.label}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
           </div>
         </div>
       </section>

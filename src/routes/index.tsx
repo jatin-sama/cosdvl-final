@@ -117,23 +117,6 @@ function Reveal({
   );
 }
 
-/* ─── Counter ─── */
-function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-  const [val, setVal] = useState(0);
-  useEffect(() => {
-    if (!inView) return;
-    const controls = animate(0, to, {
-      duration: 2.0,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (v) => setVal(Math.floor(v)),
-    });
-    return () => controls.stop();
-  }, [inView, to]);
-  return <span ref={ref}>{val.toLocaleString()}{suffix}</span>;
-}
-
 /* ─── Hero ─── */
 function Hero() {
   const ref = useRef<HTMLDivElement>(null);
@@ -274,39 +257,6 @@ function Hero() {
         <div className="h-10 w-px bg-gradient-to-b from-white/0 via-white/30 to-white/0 animate-[breathe_2s_ease-in-out_infinite]" />
         <span className="text-[9px] tracking-[0.35em] uppercase text-white/35">Scroll</span>
       </motion.div>
-    </section>
-  );
-}
-
-/* ─── Stats Bar ─── */
-function StatsBar() {
-  return (
-    <section className="bg-[#0B1629] border-b border-white/6 py-8 px-6 md:px-10">
-      <div className="mx-auto max-w-[1400px]">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-0">
-          {[
-            { n: 5, suffix: "+", label: "Years of Innovation" },
-            { n: 50, suffix: "+", label: "Clinical Formulations" },
-            { n: 1000, suffix: "+", label: "Doctors Trust Us" },
-            { n: 100, suffix: "K+", label: "Patients Impacted" },
-          ].map((s, i) => (
-            <div
-              key={s.label}
-              className={`text-center px-6 py-2 ${i < 3 ? "md:border-r md:border-white/8" : ""}`}
-            >
-              <p
-                className="font-display font-light text-white leading-none"
-                style={{ fontSize: "clamp(2rem, 3vw, 2.75rem)" }}
-              >
-                <Counter to={s.n} suffix={s.suffix} />
-              </p>
-              <p className="text-[10px] text-white/40 uppercase tracking-[0.18em] font-medium mt-2">
-                {s.label}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
     </section>
   );
 }
@@ -694,56 +644,15 @@ function ResearchMeetsBeautySection() {
   );
 }
 
-/* ─── CTA Section ─── */
-function CTASection() {
-  return (
-    <section className="py-32 md:py-48 px-6 md:px-10 bg-[#FAFAF8] border-t border-[#E4E4E0]/50">
-      <div className="mx-auto max-w-3xl text-center">
-        <Reveal>
-          <p className="eyebrow mb-8">Next Steps</p>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <h2
-            className="font-display font-light text-[#0B1629] leading-[1.05] text-balance mb-10"
-            style={{ fontSize: "clamp(2.25rem, 5vw, 4.25rem)" }}
-          >
-            Ready to discover
-            <span className="italic text-[#2B5BA8]"> evidence-based solutions?</span>
-          </h2>
-        </Reveal>
-        <Reveal delay={0.16}>
-          <div className="flex flex-wrap justify-center gap-4">
-            <a
-              href="/products"
-              className="inline-flex items-center gap-3 rounded-full bg-[#0B1629] px-8 py-4 text-[13px] font-medium tracking-[0.05em] uppercase text-white transition-all hover:bg-[#2B5BA8] hover:shadow-[var(--shadow-brand)] hover:-translate-y-0.5 group"
-            >
-              Browse Products
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-            </a>
-            <a
-              href="/contact"
-              className="inline-flex items-center gap-3 rounded-full border border-[#0B1629] bg-transparent px-8 py-4 text-[13px] font-medium tracking-[0.05em] uppercase text-[#0B1629] transition-all hover:bg-[#0B1629] hover:text-white"
-            >
-              Partner With Us
-            </a>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
 /* ─── Page ─── */
 function HomePage() {
   return (
     <div className="bg-[#FAFAF8] text-[#0B1629] overflow-x-hidden">
       <Hero />
-      <StatsBar />
       <AboutPreview />
       <SkinStorySection />
       <QuickLinks />
       <ResearchMeetsBeautySection />
-      <CTASection />
     </div>
   );
 }

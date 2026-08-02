@@ -129,13 +129,18 @@ export function Footer() {
                   <Phone className="h-3.5 w-3.5 flex-shrink-0 text-[#2B5BA8]" />
                   +91 91721 03303
                 </a>
-                <div className="flex items-start gap-3 text-[12px] text-white/35 leading-relaxed">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=42H2%2B82+Navi+Mumbai%2C+Maharashtra"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-3 text-[12px] text-white/35 hover:text-white/70 transition-colors leading-relaxed group"
+                >
                   <MapPin className="h-3.5 w-3.5 flex-shrink-0 text-[#2B5BA8] mt-0.5" />
                   <span>
                     301, Trupti Enclave, Ghansoli, Rabale,<br />
                     Thane, Navi Mumbai – 400701
                   </span>
-                </div>
+                </a>
               </div>
             </div>
 

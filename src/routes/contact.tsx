@@ -258,7 +258,7 @@ function ContactPage() {
                 <div className="pt-6 border-t border-slate-100 overflow-hidden rounded-[16px]">
                   <iframe
                     title="COSDVL Location Map"
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.452599530475!2d72.85204651048394!3d19.043828152907864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c8d65fe55cf7%3A0x41c717ba47304e74!2sCOSDVL%20PHARMACEUTICALS%20PVT%20LTD.!5e0!3m2!1sen!2sin!4v1784902204773!5m2!1sen!2sin"
+                    src="https://maps.google.com/maps?q=42H2%2B82+Navi+Mumbai%2C+Maharashtra&t=&z=16&ie=UTF8&iwloc=&output=embed"
                     width="100%"
                     height="280"
                     style={{ border: 0 }}
