@@ -223,6 +223,52 @@ function AboutPage() {
         </div>
       </section>
 
+      {/* ─── Showcase Video Section ─── */}
+      <section className="py-24 sm:py-32 md:py-40 px-6 md:px-10 bg-[#0B1629] border-t border-white/10 text-white relative overflow-hidden">
+        {/* Subtle background glow */}
+        <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[500px] w-[800px] bg-[radial-gradient(circle_at_center,rgba(43,91,168,0.25)_0%,transparent_70%)] blur-3xl opacity-60" />
+
+        <div className="relative mx-auto max-w-[1400px]">
+          <div className="max-w-3xl mb-14 text-center mx-auto">
+            <Reveal>
+              <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#4A7C59] mb-4">
+                Corporate Showcase
+              </p>
+            </Reveal>
+            <Reveal delay={0.06}>
+              <h2
+                className="font-display font-light text-white leading-[1.08] text-balance"
+                style={{ fontSize: "clamp(2.25rem, 4.5vw, 3.75rem)" }}
+              >
+                Experience COSDVL{" "}
+                <span className="italic text-white/60 font-light">in motion.</span>
+              </h2>
+            </Reveal>
+            <Reveal delay={0.12}>
+              <p className="mt-5 text-white/60 text-[15px] leading-[1.8] font-light max-w-xl mx-auto">
+                Take a closer look at our commitment to clinical precision, pharmaceutical innovation, and evidence-based dermatological care.
+              </p>
+            </Reveal>
+          </div>
+
+          {/* Video Container */}
+          <Reveal delay={0.18}>
+            <div className="relative overflow-hidden rounded-[16px] border border-white/15 bg-slate-950/80 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] group max-w-5xl mx-auto">
+              <video
+                src="/cosdvl%20showcase%20video.mp4"
+                controls
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                className="w-full h-auto max-h-[650px] object-cover rounded-[14px]"
+              />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* ─── Mission Statement ─── */}
       <section className="py-32 md:py-52 px-6 bg-[#FAFAF8]">
         <div className="mx-auto max-w-5xl text-center">
