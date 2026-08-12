@@ -30,8 +30,8 @@ export const CATEGORIES: CategoryInfo[] = [
 export const PRODUCTS: ProductItem[] = [
   // Sunscreen
   {
-    id: "uvtoch-lite",
-    name: "Uvtoch Lite",
+    id: "uvtouch-matte-sunscreen",
+    name: "UV Touch Matte Sunscreen",
     subtitle: "Ultra-Light Photoprotection Gel",
     category: "Sunscreen",
     description: "Ultra-light broad-spectrum photoprotection gel-cream engineered for sensitive and daily wear.",
