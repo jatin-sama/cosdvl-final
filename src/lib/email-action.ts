@@ -133,6 +133,7 @@ export const sendEmailAction = createServerFn({ method: "POST" })
       // Fallback — log submission to Vercel function logs
       console.log(`\n✅ [COSDVL Form Submission Received - ${formType.toUpperCase()}]`);
       console.log(`From: ${name} <${email}>`);
+      if (phone) console.log(`Phone: ${phone}`);
       if (organization) console.log(`Organization: ${organization}`);
       if (message) console.log(`Message: ${message}`);
       console.log("-----------------------------------------------------\n");

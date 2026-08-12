@@ -251,6 +251,7 @@ function SupportPage() {
     const first = formData.get("first") as string;
     const last = formData.get("last") as string;
     const email = formData.get("email") as string;
+    const phone = (formData.get("phone") as string) || "";
     const org = (formData.get("org") as string) || "";
     const license = (formData.get("license") as string) || "";
     const practice = (formData.get("practice") as string) || "";
@@ -264,12 +265,13 @@ function SupportPage() {
           : ("support_general" as const),
       name: `${first} ${last}`,
       email: email,
+      phone: phone,
       organization: activeFormTab === "clinician" ? practice : org,
       license: activeFormTab === "clinician" ? license : undefined,
       message:
         activeFormTab === "clinician"
-          ? `Requested sample formula: ${formula}\nPractice: ${practice}\nMedical License: ${license}\n\nMessage:\n${msg}`
-          : msg,
+          ? `Phone: ${phone || "N/A"}\nRequested sample formula: ${formula}\nPractice: ${practice}\nMedical License: ${license}\n\nMessage:\n${msg}`
+          : `Phone: ${phone || "N/A"}\n\nMessage:\n${msg}`,
     };
 
     try {
@@ -542,17 +544,31 @@ function SupportPage() {
                 </Reveal>
               </div>
 
-              <Reveal>
-                <label className="block text-[10px] font-semibold uppercase tracking-wider text-ink-soft mb-2">
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  required
-                  name="email"
-                  className="w-full border-b border-line bg-transparent py-2.5 text-xs text-ink outline-none focus:border-brand transition"
-                />
-              </Reveal>
+              <div className="grid gap-6 md:grid-cols-2">
+                <Reveal>
+                  <label className="block text-[10px] font-semibold uppercase tracking-wider text-ink-soft mb-2">
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    name="email"
+                    placeholder="name@example.com"
+                    className="w-full border-b border-line bg-transparent py-2.5 text-xs text-ink outline-none focus:border-brand transition"
+                  />
+                </Reveal>
+                <Reveal delay={0.05}>
+                  <label className="block text-[10px] font-semibold uppercase tracking-wider text-ink-soft mb-2">
+                    Phone Number
+                  </label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    placeholder="+91 98765 43210"
+                    className="w-full border-b border-line bg-transparent py-2.5 text-xs text-ink outline-none focus:border-brand transition"
+                  />
+                </Reveal>
+              </div>
 
               {activeFormTab === "clinician" ? (
                 <>

@@ -263,7 +263,7 @@ function PartnerPage() {
                 </div>
                 <div className="grid gap-6 sm:grid-cols-2">
                   <Field label="Email Address" name="email" type="email" placeholder="sarah@clinic.com" />
-                  <Field label="Phone Number" name="phone" required={false} placeholder="+91 98765 43210" />
+                  <Field label="Phone Number" name="phone" type="tel" required={false} placeholder="+91 98765 43210" />
                 </div>
                 <div className="grid gap-6 sm:grid-cols-2">
                   <Field label="Organization / Practice" name="org" placeholder="Derma Care Clinic / Distribution Co." />

@@ -146,6 +146,7 @@ function ContactPage() {
     const firstName = (formData.get("first") as string)?.trim() || "";
     const lastName = (formData.get("last") as string)?.trim() || "";
     const email = (formData.get("email") as string)?.trim() || "";
+    const phone = (formData.get("phone") as string)?.trim() || "";
     const org = (formData.get("org") as string)?.trim() || "";
     const msg = (formData.get("msg") as string)?.trim() || "";
 
@@ -153,6 +154,7 @@ function ContactPage() {
       formType: "contact" as const,
       name: `${firstName} ${lastName}`.trim(),
       email: email,
+      phone: phone,
       organization: org,
       message: msg,
     };
@@ -163,7 +165,7 @@ function ContactPage() {
         name: payload.name,
         email: payload.email,
         subject: `COSDVL Contact Form - ${payload.name}`,
-        message: `Organization: ${payload.organization || "N/A"}\n\nMessage:\n${payload.message || ""}`,
+        message: `Phone: ${payload.phone || "N/A"}\nOrganization: ${payload.organization || "N/A"}\n\nMessage:\n${payload.message || ""}`,
       });
 
       // 2. Also dispatch via Resend on the server as a fallback
@@ -286,7 +288,10 @@ function ContactPage() {
                     <Field label="First Name" name="first" placeholder="John" />
                     <Field label="Last Name" name="last" placeholder="Doe" />
                   </div>
-                  <Field label="Email Address" name="email" type="email" placeholder="john@example.com" />
+                  <div className="grid gap-6 sm:grid-cols-2">
+                    <Field label="Email Address" name="email" type="email" placeholder="john@example.com" />
+                    <Field label="Phone Number" name="phone" type="tel" required={false} placeholder="+91 98765 43210" />
+                  </div>
                   <Field label="Organization / Clinic / Pharmacy" name="org" required={false} placeholder="Clinic or Pharmacy Name" />
                   <Field label="Message Details" name="msg" textarea placeholder="Please specify your product, clinical, or distribution request..." />
 
