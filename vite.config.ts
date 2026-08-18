@@ -9,8 +9,39 @@ export default defineConfig({
   plugins: [
     tanstackStart(),
     nitro({ preset: "vercel" }),
-    tsconfigPaths(),
     tailwindcss(),
     react(),
   ],
+  resolve: {
+    tsconfigPaths: true,
+  },
+  build: {
+    target: "es2022",
+    cssCodeSplit: true,
+    chunkSizeWarningLimit: 1000,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes("node_modules")) {
+            if (id.includes("framer-motion")) {
+              return "framer-motion";
+            }
+            if (id.includes("lucide-react")) {
+              return "icons";
+            }
+            if (id.includes("@radix-ui")) {
+              return "radix-ui";
+            }
+            if (id.includes("@tanstack")) {
+              return "tanstack";
+            }
+            if (id.includes("recharts")) {
+              return "recharts";
+            }
+          }
+        },
+      },
+    },
+  },
 });
+

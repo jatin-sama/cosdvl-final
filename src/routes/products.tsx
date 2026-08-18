@@ -132,9 +132,17 @@ function ProductImage({ product }: { product: ProductItem }) {
   );
 }
 
-function ProductCard({ product, index }: { product: ProductItem; index: number }) {
-  const inquiryMailto = createInquiryMailto(product.name);
+import { ProductInquiryModal } from "@/components/ProductInquiryModal";
 
+function ProductCard({
+  product,
+  index,
+  onInquire,
+}: {
+  product: ProductItem;
+  index: number;
+  onInquire: (productName: string) => void;
+}) {
   return (
     <Reveal delay={(index % 4) * 0.07}>
       <div className="group relative flex flex-col h-full bg-white border border-[#E4E4E0]/80 overflow-hidden transition-all duration-500 ease-out hover:-translate-y-2 hover:shadow-[var(--shadow-xl)] hover:border-[#E4E4E0]">
@@ -170,13 +178,14 @@ function ProductCard({ product, index }: { product: ProductItem; index: number }
 
           {/* CTA — slides up from bottom on hover */}
           <div className="mt-6 pt-5 border-t border-[#E4E4E0]/60 flex items-center justify-between">
-            <a
-              href={inquiryMailto}
-              className="inline-flex items-center gap-2 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[#0B1629] hover:text-[#2B5BA8] transition-colors group/btn"
+            <button
+              type="button"
+              onClick={() => onInquire(product.name)}
+              className="inline-flex items-center gap-2 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[#0B1629] hover:text-[#2B5BA8] transition-colors group/btn cursor-pointer"
             >
               Inquire Now
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:translate-x-1" />
-            </a>
+            </button>
             {/* Category accent dot */}
             <div className="h-6 w-6 rounded-full border border-[#E4E4E0] flex items-center justify-center">
               <div className="h-1.5 w-1.5 rounded-full bg-[#2B5BA8]" />
@@ -191,6 +200,7 @@ function ProductCard({ product, index }: { product: ProductItem; index: number }
 function ProductsPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [inquiryProduct, setInquiryProduct] = useState<string | null>(null);
 
   const filteredProducts = PRODUCTS.filter((p) => {
     const matchesCategory =
@@ -331,7 +341,12 @@ function ProductsPage() {
           ) : (
             <div className="grid gap-5 sm:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {filteredProducts.map((product, idx) => (
-                <ProductCard key={product.id} product={product} index={idx} />
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  index={idx}
+                  onInquire={(prodName) => setInquiryProduct(prodName)}
+                />
               ))}
             </div>
           )}
@@ -360,13 +375,14 @@ function ProductsPage() {
           </Reveal>
           <Reveal delay={0.18}>
             <div className="mt-10 flex flex-wrap justify-center gap-4">
-              <a
-                href="mailto:cosdvlpharmaceutical@gmail.com?subject=Medical%20Team%20Inquiry"
-                className="inline-flex items-center gap-3 rounded-full bg-[#0B1629] px-8 py-4 text-[13px] font-semibold uppercase tracking-[0.06em] text-white shadow-[var(--shadow-md)] transition-all duration-300 hover:bg-[#2B5BA8] hover:shadow-[var(--shadow-brand)] hover:-translate-y-0.5 group"
+              <button
+                type="button"
+                onClick={() => setInquiryProduct("General Product Line & Portfolio")}
+                className="inline-flex items-center gap-3 rounded-full bg-[#0B1629] px-8 py-4 text-[13px] font-semibold uppercase tracking-[0.06em] text-white shadow-[var(--shadow-md)] transition-all duration-300 hover:bg-[#2B5BA8] hover:shadow-[var(--shadow-brand)] hover:-translate-y-0.5 group cursor-pointer"
               >
                 Contact Medical Team
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-              </a>
+              </button>
               <a
                 href="/partner"
                 className="inline-flex items-center gap-3 rounded-full border border-[#0B1629] px-8 py-4 text-[13px] font-semibold uppercase tracking-[0.06em] text-[#0B1629] transition-all duration-300 hover:bg-[#0B1629] hover:text-white"
@@ -377,6 +393,13 @@ function ProductsPage() {
           </Reveal>
         </div>
       </section>
+
+      {/* Product Inquiry Form Modal */}
+      <ProductInquiryModal
+        isOpen={!!inquiryProduct}
+        productName={inquiryProduct || ""}
+        onClose={() => setInquiryProduct(null)}
+      />
     </div>
   );
 }
